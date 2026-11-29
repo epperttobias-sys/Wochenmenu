@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261129-2355">
+<meta name="app-version" content="20261130-0002">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -563,7 +563,128 @@ img.logo{display:block;object-fit:cover;padding:0}
 .loginlang{display:flex;justify-content:center;gap:6px;margin-top:16px}
 .loginlang button{border:0;background:transparent;color:var(--muted);font-size:13px;padding:4px 8px;border-radius:8px}
 .loginlang button.on{color:var(--ink);font-weight:700;background:#eceef1}
+
+/* ---------- Rezepte als Liste ---------- */
+.rsearch{display:flex;align-items:center;gap:8px;background:var(--card);border-radius:14px;padding:4px 12px;box-shadow:var(--shadow);margin-bottom:10px}
+.rsearch input{flex:1;min-width:0;border:0;background:transparent;padding:9px 0;font-size:15px;outline:none;color:var(--ink)}
+.rlist{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:4px 8px}
+.rrow{width:100%;border:0;background:transparent;display:flex;align-items:center;gap:11px;padding:7px 4px;border-top:1px solid var(--line);text-align:left;border-radius:0}
+.rrow:first-child{border-top:0}
+.rrow:active{background:var(--bg)}
+.rrart{width:44px;height:44px;border-radius:12px;font-size:24px;flex:none;object-fit:cover}
+.rrart .as{font-size:.48em;right:4%;bottom:4%}
+.rr-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.rr-n{font-weight:600;font-size:14.5px;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.rr-i{font-size:12px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rr-src{font-size:9.5px;font-weight:800;letter-spacing:.05em;color:#fff;background:#f97316;border-radius:5px;padding:2px 5px;flex:none}
+.rr-go{color:#c3c8cf;font-size:20px;flex:none}
+.rvhead{display:flex;gap:14px;align-items:flex-start}
+.tag.srct{background:#fff1e6;color:#c2410c}
+.rv-ing{margin-top:0}
+.rv-ing span{background:var(--bg)}
+.rv-acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.rv-acts a.btn{text-decoration:none;color:#c2410c}
+:root{--card2:#fafbfc;--seg:#eceef1}
+html.dark{--bg:#0f1115;--card:#181b21;--card2:#1f232a;--seg:#23272f;--ink:#eef0f3;--ink2:#c3c8d0;--muted:#8a929e;--line:#262a31;--line2:#323741;--accent:#34c47c;--accent-ink:#7ee2ad;--accent-soft:#163226;--hot:#ff7a45;--hot-soft:#3a2017;--shadow:0 1px 2px rgba(0,0,0,.35),0 2px 8px rgba(0,0,0,.25);--shadow-lg:0 12px 40px rgba(0,0,0,.6);color-scheme:dark}
+html.dark body{background:var(--bg)}
+html.dark .pill.primary{background:#eef0f3;color:#111;border-color:#eef0f3}
+html.dark .btn.primary,html.dark .addbig,html.dark .ttag,html.dark .wd i,html.dark .tile:not(.cat):not(.got){color:#0b1f15}
+html.dark .tile:not(.cat):not(.got){background:#2fae6f}
+html.dark .tile.got{background:var(--card2)}
+html.dark .overlay{background:rgba(0,0,0,.6)}
+html.dark .modal::before{background:#3a3f48}
+html.dark .who-b{box-shadow:0 0 0 2px var(--card)!important}
+html.dark .delall{border-color:#5b2a2a;color:#ff8a80;background:transparent}
+html.dark .sugban:not(.hot){background:#3a2417;color:#ffb68a}
+html.dark .herosug{background:#3a2417;color:#ffb68a}
+html.dark .herosug b{color:#ffa06b}
+html.dark .needc{color:#f6b56b}
+html.dark .wsep{color:#b69cff}
+html.dark .wsep::before,html.dark .wsep::after{background:#3d3460}
+html.dark .wrow.we,html.dark .ag-g.we,html.dark .mz-wd{background:#1e1a2a}
+html.dark .wrow.today,html.dark .ag-day.today,html.dark .mz-wd.today{background:var(--accent-soft)}
+html.dark .tile.cat.need{background:#2a2418;box-shadow:inset 0 0 0 1.5px #4a3a22}
+html.dark .fsm{background:#3a2417;color:#ffb68a}
+html.dark .srclink,html.dark .mc-acts a.btn{color:#ffa06b}
+html.dark .wakepill{background:#2e2610;border-color:#5c4a14;color:#f6c86b}
+html.dark .note{background:#3a2017;color:#ffc9a8}
+html.dark .vseg button.on,html.dark .seg button.on,html.dark .tab.on{background:#323741;color:#fff}
+html.dark .art{filter:saturate(.85) brightness(.92)}
+html.dark .sph,html.dark .art.sph{opacity:.95}
+html.dark img.logo{filter:brightness(.95)}
+html.dark input,html.dark textarea,html.dark select{color:var(--ink)}
+html.dark ::placeholder{color:#6b7380}
+html.dark .tabs{background:var(--seg)}
+html.dark .badge{border:2px solid var(--seg)}
+html.dark .slot:hover{background:var(--card2)}
+html.dark .chip{background:var(--card)}
+html.dark .sel{background:var(--card)}
+html.dark .shop-list input:checked::after{border:solid var(--card)}
+html.dark .addrow input{background:var(--card)}
+html.dark .field input,html.dark .field textarea{background:var(--card)}
+html.dark .seg{background:var(--seg)}
+html.dark .seg button.on{background:var(--card)}
+html.dark .whob{background:var(--card)}
+html.dark .rph.emo{background:linear-gradient(135deg,#eef7f2,var(--bg))}
+html.dark .slot.filled.hasph{background:var(--card)}
+html.dark .slot.filled.hasph:hover{background:var(--card2)}
+html.dark .tile.cat:hover{background:var(--card2)}
+html.dark .sugtiles{background:var(--card)}
+html.dark .tile.cat.recent{background:var(--card)}
+html.dark .wkb:hover{background:var(--card2)}
+html.dark .backbtn:hover{background:var(--card2)}
+html.dark .hc-ic.c3{background:#172a45}
+html.dark .hc-ic.c4{background:#2a2140}
+html.dark .hc-ic.c5{background:#3a1a2a}
+html.dark .svwrap .who-b{box-shadow:0 0 0 2px var(--card)}
+html.dark .osug{background:var(--card)}
+html.dark .fsm{background:#3a2417}
+html.dark .tile.cat.need{background:#2a2418;box-shadow:inset 0 0 0 1.5px #4a3a22}
+html.dark .mc-ing span{background:var(--card)}
+html.dark .ptile:hover{background:var(--card2)}
+html.dark .ptile.sug{background:#2b2016}
+html.dark .freeline input{background:var(--card)}
+html.dark .swt{background:#3a3f48}
+html.dark .swt::after{background:var(--card)}
+html.dark .wc .who-b{box-shadow:0 0 0 2px var(--card)}
+html.dark .wsg{background:var(--card)}
+html.dark .wsep::before,html.dark .wsep::after{background:#3d3460}
+html.dark .wrow.we{background:#221d2e}
+html.dark .vbar{background:var(--seg)}
+html.dark .vbar button.on{background:var(--card)}
+html.dark .ag-g.we{background:#221d2e}
+html.dark .mz-c .who-b{box-shadow:0 0 0 2px var(--card)}
+html.dark .mz-wd{background:#221d2e}
+html.dark .herosug{background:#3a2417}
+html.dark .sugban{background:#3a2417}
+html.dark .vseg{background:var(--seg)}
+html.dark .vseg button.on{background:var(--card)}
+html.dark .needban{background:#2a2418;box-shadow:inset 0 0 0 1.5px #4a3a22}
+html.dark .rchip{background:var(--card)}
+html.dark .mitem:hover{background:var(--seg)}
+html.dark .delall{background:var(--card)}
+html.dark .delall:hover{background:#3a1d1b}
+html.dark .hc-ic.c6{background:#173323}
+html.dark .wakepill{border-color:#5c4a14;background:#2e2610}
+html.dark .wakepill.on{background:#3b300f}
+html.dark .wakepill.off{background:var(--card)}
+html.dark .loginlang button.on{background:var(--seg)}
+@media (max-width:680px){html.dark .badge{border-color:var(--card)}html.dark .modal::before{background:#3a3f48}}html.dark .wrow.we{border-top-color:#2b2440}
+html.dark .ag-g.we .ag-day{border-top-color:#2b2440}
+html.dark .rrow:active{background:var(--card2)}
+html.dark .tag.srct{background:#3a2417;color:#ffb68a}
+html.dark .rv-acts a.btn{color:#ffa06b}
+html.dark .rr-go{color:#4a505a}
 </style>
+<script>
+// ---------- Darstellung: Hell / Dunkel / Automatisch ----------
+(function(){var k="wm-theme",mq=window.matchMedia?window.matchMedia("(prefers-color-scheme: dark)"):null;
+function get(){try{return localStorage.getItem(k)||"light";}catch(e){return "light";}}
+function apply(){var t=get(),d=t==="dark"||(t==="auto"&&mq&&mq.matches);document.documentElement.classList.toggle("dark",!!d);var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",d?"#0f1115":"#f6f7f9");}
+apply();if(mq){if(mq.addEventListener)mq.addEventListener("change",apply);else if(mq.addListener)mq.addListener(apply);}
+window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){}apply();}};})();
+
+</script>
 </head>
 <body>
 <div id="app"></div>
@@ -666,7 +787,9 @@ img.logo{display:block;object-fit:cover;padding:0}
     "Bildschirm":["Pantalla","Screen"],
     "Gib euren":["Introduce vuestro","Enter your"],
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
-    "Fast geschafft!":["¡Casi listo!","Almost there!"]
+    "Fast geschafft!":["¡Casi listo!","Almost there!"],
+    "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
+    "Zutaten":["Ingredientes","Ingredients"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -1134,7 +1257,7 @@ window.startApp=function(backend){
     var h='<div class="seg recseg">'+segs.map(function(k){return '<button class="'+(k[0]===sel?"on":"")+'" data-recsrc="'+k[0]+'">'+(k[0]==="ext"?'<span class="fdot"></span>':'')+k[1]+' <span class="cnt">'+k[2]+'</span></button>';}).join("")+'</div>';
     h+='<div class="chips">'+(sel==="own"?'<button class="pill primary" data-a="newrecipe">+ Neues Gericht</button>':'')+'<button class="pill fooby'+(sel!=="own"?" primaryf":"")+'" data-a="importrecipe">↓ Rezept importieren</button></div>';
     var g=groups[sel];
-    h+=g.length?'<div class="recipes">'+g.map(recipeCard).join("")+'</div>':'<div class="card empty-state">'+(sel==="ext"?'<div style="font-size:40px">🌐</div>Noch keine externen Rezepte. Tippe auf «Rezept importieren» und füge einen Link von Fooby oder einer anderen Rezeptseite ein.':'Noch keine Gerichte.')+'</div>';
+    h+=g.length?recipeSearch(g.length)+recipeRows(g):'<div class="card empty-state">'+(sel==="ext"?'<div style="font-size:40px">🌐</div>Noch keine externen Rezepte. Tippe auf «Rezept importieren» und füge einen Link von Fooby oder einer anderen Rezeptseite ein.':'Noch keine Gerichte.')+'</div>';
     return h;
   }
   var JUICE_SAMPLES=[
@@ -1147,10 +1270,16 @@ window.startApp=function(backend){
     var js=juicesSorted(),groups={own:[],ext:[]};js.forEach(function(r){groups[srcOf(r)].push(r);});
     var h='<div class="chips"><button class="pill primary" data-a="newjuice">+ Neuer Juice</button><button class="pill fooby" data-a="importjuice">↓ Rezept importieren</button></div>';
     if(!js.length)return h+'<div class="card empty-state"><div style="font-size:44px">🥤</div><p>Noch keine Säfte oder Smoothies.</p><button class="btn primary" data-a="juicesamples">4 Beispiel-Rezepte hinzufügen</button></div>';
-    h+='<div class="recipes">'+js.map(function(r){var sc=srcOf(r);
-      return '<div class="recipe">'+vis(r.id,r.name,"rph")+(sc==="ext"?'<span class="srcbadge">'+esc(hostLabel(r))+'</span>':'')+'<h3>'+esc(r.name)+'</h3><div class="ing">'+esc((r.ingredients||[]).join(", "))+'</div>'+(sc!=="own"?'<a class="srclink" href="'+esc(r.url)+'" target="_blank" rel="noopener">Rezept öffnen ↗</a>':'')+'<div class="acts"><button class="btn sm primary" data-jshop="'+r.id+'">🛒 Zutaten</button><button class="btn sm" data-edit="'+r.id+'">Bearbeiten</button><button class="btn ghost sm" data-del="'+r.id+'">Löschen</button></div></div>';}).join("")+'</div>';
+    h+=recipeSearch(js.length)+recipeRows(js);
     return h;
   }
+  function recipeRows(list){
+    var q=(ui.rq||"").toLowerCase().trim();
+    var L=q?list.filter(function(r){return r.name.toLowerCase().indexOf(q)>=0||(r.ingredients||[]).join(" ").toLowerCase().indexOf(q)>=0;}):list;
+    if(!L.length)return '<div class="card empty-state">Nichts gefunden.</div>';
+    return '<div class="rlist">'+L.map(function(r){var sc=srcOf(r);return '<button class="rrow" data-rview="'+r.id+'">'+vis(r.id,r.name,"rrart")+'<span class="rr-b"><span class="rr-n">'+esc(r.name)+'</span><span class="rr-i">'+esc((r.ingredients||[]).slice(0,5).join(", "))+((r.ingredients||[]).length>5?" …":"")+'</span></span>'+(sc==="ext"?'<span class="rr-src">'+esc(hostLabel(r))+'</span>':'')+'<span class="rr-go">›</span></button>';}).join("")+'</div>';
+  }
+  function recipeSearch(n){return n>8?'<div class="rsearch"><span>🔍</span><input data-rq placeholder="Rezept oder Zutat suchen …" value="'+esc(ui.rq||"")+'"></div>':'';}
   function renderTemplatesSimple(){
     var kw=isoWeek(monday(ui.offset))[1],list=tplsSorted();
     var h='<div class="muted small" style="margin:0 2px 12px">Feste Wochenmenüs. «Anwenden» übernimmt sie in KW '+kw+'. Speichern geht im Wochenmenü über ⋯.</div><div class="tpls">';
@@ -1287,14 +1416,21 @@ window.startApp=function(backend){
       h+='<div class="field" style="margin-top:6px"><input data-filter placeholder="Suchen …" value="'+esc(m.q||"")+'" autofocus></div>'+pickList(mode==="set"?v.id:null,m.q);
       h+='<form data-form="free" class="field"><label>Oder freier Text (z. B. «Auswärts», «Resten»)</label><div style="display:flex;gap:8px"><input name="t" style="flex:1" value="'+(mode==="set"?esc(v.text||""):"")+'"><button class="btn">OK</button></div></form>';
       h+='<div class="row">'+(mode==="set"&&(v.id||v.text)?'<button class="btn ghost" data-a="clearslot">Feld leeren</button>':'')+'<button class="btn" data-a="close">Schliessen</button></div>';
+    } else if(m.type==="rview"){
+      var rv=recipe(m.id);if(!rv){ui.modal=null;return "";}
+      var rsc=srcOf(rv),jj=isJuice(rv);
+      h+='<div class="rvhead">'+vis(rv.id,rv.name,"mcart")+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(rv.name)+'</h2><div style="margin-top:6px">'+(rv.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+(rv.servings?'<span class="tag">'+esc(rv.servings)+(/^\d+$/.test(rv.servings)?" Pers.":"")+'</span>':'')+(rsc==="ext"?'<span class="tag srct">'+esc(hostLabel(rv))+'</span>':'')+'</div></div></div>';
+      if((rv.ingredients||[]).length)h+='<h3 class="gh">Zutaten</h3><div class="mc-ing rv-ing">'+rv.ingredients.map(function(x){return '<span>'+classify(x).icon+' '+esc(x)+'</span>';}).join("")+'</div>';
+      h+='<div class="rv-acts">'+(rsc==="ext"?'<a class="btn" href="'+esc(rv.url)+'" target="_blank" rel="noopener">Rezept öffnen ↗</a>':'')+(jj?'<button class="btn primary" data-jshop="'+rv.id+'">🛒 Zutaten</button>':'')+'<button class="btn" data-edit="'+rv.id+'">Bearbeiten</button><button class="btn ghost" data-del="'+rv.id+'">Löschen</button></div>';
+      h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
     } else if(m.type==="shopadd"){h+=shopAddPanel();h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
     } else if(m.type==="shopneed"){h+=shopNeedPanel();h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
     } else if(m.type==="suggs"){h+='<h2>Ideen & Vorschläge</h2>'+renderSugg()+'<div class="row"><button class="btn" data-a="close">Schliessen</button></div>';
     } else if(m.type==="weekmenu"){
       h+='<h2>Woche KW '+isoWeek(monday(ui.offset))[1]+'</h2><div class="menu">'+[["newsugg","💡","Idee vorschlagen"],["applytpl","📋","Vorlage anwenden"],["savetpl","💾","Als Vorlage speichern"],["fill","🎲","Leere Abende füllen"],["clear","🗑","Alles löschen"]].map(function(x){return '<button class="mitem" data-mact="'+x[0]+'"><span>'+x[1]+'</span>'+x[2]+'</button>';}).join("")+'</div><div class="row"><button class="btn" data-a="close">Schliessen</button></div>';
     } else if(m.type==="settings"){
-      var LG=window.WMI18N?WMI18N.langs:{de:"Deutsch"},cl=window.WMI18N?WMI18N.lang:"de";
-      h+='<h2>Einstellungen</h2><div class="gh" style="margin:14px 2px 6px">Sprache</div><div class="seg langseg" data-notr>'+Object.keys(LG).map(function(k){return '<button class="'+(k===cl?"on":"")+'" data-lang="'+k+'">'+(k==="de"?"🇨🇭 ":k==="es"?"🇪🇸 ":"🇬🇧 ")+LG[k]+'</button>';}).join("")+'</div><div class="menu"><div class="mitem static"><span class="dot'+(conn==="live"?" live":"")+'"></span>'+(conn==="live"?"Live verbunden":"Verbinde …")+'</div><div class="mitem static"><span>👤</span>Angemeldet als '+esc(names[me]||backend.email)+'</div><button class="mitem" data-a="logout"><span>↩︎</span>Abmelden</button></div><div class="row"><button class="btn" data-a="close">Schliessen</button></div>';
+      var LG=window.WMI18N?WMI18N.langs:{de:"Deutsch"},cl=window.WMI18N?WMI18N.lang:"de",th=window.WMTHEME?WMTHEME.get():"light";
+      h+='<h2>Einstellungen</h2><div class="gh" style="margin:14px 2px 6px">Sprache</div><div class="seg langseg" data-notr>'+Object.keys(LG).map(function(k){return '<button class="'+(k===cl?"on":"")+'" data-lang="'+k+'">'+(k==="de"?"🇨🇭 ":k==="es"?"🇪🇸 ":"🇬🇧 ")+LG[k]+'</button>';}).join("")+'</div><div class="gh" style="margin:6px 2px 6px">Darstellung</div><div class="seg langseg">'+[["light","☀︎ Hell"],["dark","☾ Dunkel"],["auto","🌓 Auto"]].map(function(x){return '<button class="'+(th===x[0]?"on":"")+'" data-theme="'+x[0]+'">'+x[1]+'</button>';}).join("")+'</div><div class="menu"><div class="mitem static"><span class="dot'+(conn==="live"?" live":"")+'"></span>'+(conn==="live"?"Live verbunden":"Verbinde …")+'</div><div class="mitem static"><span>👤</span>Angemeldet als '+esc(names[me]||backend.email)+'</div><button class="mitem" data-a="logout"><span>↩︎</span>Abmelden</button></div><div class="row"><button class="btn" data-a="close">Schliessen</button></div>';
     } else if(m.type==="day"){
       var dk=weekKey(ui.offset),dw=week(dk),dmon=monday(ui.offset),dd=new Date(dmon);dd.setDate(dmon.getDate()+m.day);
       var isTd=(function(){var t0=new Date();t0.setHours(0,0,0,0);return dd.getTime()===t0.getTime();})();
@@ -1456,9 +1592,10 @@ window.startApp=function(backend){
       if(nt==="home"){if(history.state&&history.state.wm){history.back();return;}}
       else if(ui.tab==="home"){try{history.pushState({wm:nt},"");}catch(x){}}
       else{try{history.replaceState({wm:nt},"");}catch(x){}}
-      ui.tab=nt;ui.modal=null;render();window.scrollTo(0,0);return;}
+      ui.tab=nt;ui.modal=null;ui.rq="";render();window.scrollTo(0,0);return;}
     if((el=t.closest("[data-mode]"))){ui.mode=el.dataset.mode;render();return;}
     if((el=t.closest("[data-slot]"))){var p=el.dataset.slot.split("|"),sv0=slotOf(week(weekKey(ui.offset)).days,+p[0],p[1]);if(label(sv0))open({type:"day",day:+p[0]});else open({type:"pick",day:+p[0],meal:p[1],q:""});return;}
+    if((el=t.closest("[data-theme]"))){if(window.WMTHEME){WMTHEME.set(el.dataset.theme);render();}return;}
     if((el=t.closest("[data-lang]"))){if(window.WMI18N){var wasDe=WMI18N.lang==="de";WMI18N.set(el.dataset.lang);render();}return;}
     if((el=t.closest("[data-mact]"))){var ma=el.dataset.mact;ui.modal=null;actions[ma]();if(!ui.modal)render();return;}
     if((el=t.closest("[data-pv]"))){ui.pv=el.dataset.pv;try{localStorage.setItem("wm-pv",ui.pv);}catch(x){}render();return;}
@@ -1482,6 +1619,7 @@ window.startApp=function(backend){
     if((el=t.closest("[data-need]"))){addItem(el.dataset.need,el.dataset.dishes||"");el.parentNode.classList.add("pop-out");return;}
     if((el=t.closest("[data-dismiss]"))){var pd={dismissed:{}};pd.dismissed[el.dataset.dismiss]=true;el.parentNode.classList.add("pop-out");setTimeout(function(){weekPatch(weekKey(ui.offset),pd);},150);return;}
     if((el=t.closest("[data-jshop]"))){var jr=recipe(el.dataset.jshop);if(jr){var key=weekKey(ui.offset),w=week(key),ex=(w.extra||[]).slice(),have={},pb={by:{},note:{}},bb={e:me,t:Date.now()},n=0;ex.forEach(function(e){have[e.toLowerCase()]=1;});(jr.ingredients||[]).forEach(function(x){var lx=String(x).toLowerCase();if(!x||have[lx])return;have[lx]=1;ex.push(x);pb.by["x:"+lx]=bb;pb.note["x:"+lx]=jr.name;n++;});if(n){pb.extra=ex;weekPatch(key,pb);toast(n+" Zutaten für «"+jr.name+"» auf der Einkaufsliste");}else toast("Alles schon auf der Liste.");}return;}
+    if((el=t.closest("[data-rview]"))){open({type:"rview",id:el.dataset.rview});return;}
     if((el=t.closest("[data-recsrc]"))){ui.recSrc=el.dataset.recsrc;render();return;}
     if((el=t.closest("[data-catsel]"))){ui.catSel=el.dataset.catsel;render();var ch=document.querySelector('[data-catsel="'+ui.catSel+'"]'),bar=ch&&ch.parentNode;if(bar)bar.scrollLeft=ch.offsetLeft-bar.offsetLeft-12;return;}
     if((el=t.closest("[data-addcat]"))){var nm=el.dataset.addcat,wk2=weekKey(ui.offset),w2=week(wk2),ln=nm.toLowerCase(),ex2=(w2.extra||[]),ix=-1;ex2.forEach(function(e,i){if(e.toLowerCase()===ln)ix=i;});
@@ -1507,7 +1645,7 @@ window.startApp=function(backend){
     var k=e.target.dataset&&e.target.dataset.chk;if(k===undefined)return;
     var patch={checked:{}};patch.checked[k]=e.target.checked?true:null;weekPatch(weekKey(ui.offset),patch);
   });
-  document.addEventListener("input",function(e){if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
+  document.addEventListener("input",function(e){if(e.target.hasAttribute&&e.target.hasAttribute("data-rq")){ui.rq=e.target.value;render();var ri=document.querySelector("[data-rq]");if(ri){ri.focus();try{ri.setSelectionRange(ri.value.length,ri.value.length);}catch(x){}}return;}if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ui.modal){ui.modal=null;render();}});
   document.addEventListener("submit",function(e){
     e.preventDefault();var f=e.target,kind=f.dataset.form;

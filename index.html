@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-0023">
+<meta name="app-version" content="20261130-0033">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -695,6 +695,39 @@ html.dark .rf.ext.on{background:#f97316;border-color:#f97316;color:#fff}
 .plist .rrow .rr-go{font-size:20px;color:var(--accent)}
 .rrow .rrw{position:relative;width:auto;flex:none;display:inline-flex}
 .rrow .rrw .who-b{right:-4px;bottom:-4px;transform:scale(.8)}
+
+/* Familien-Menü */
+.hc-ic.c7{background:linear-gradient(135deg,#fde68a,#f9a8d4);font-size:22px}
+.sugban.fam{background:#fdf2f8;color:#9d174d}
+.ihead h2{margin:0}
+.ibal{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}
+.ib{font-size:12px;font-weight:600;background:var(--bg);color:var(--ink2);padding:4px 10px;border-radius:999px}
+.iseg{margin-bottom:10px}
+.inote{font-size:12.5px;line-height:1.4;background:#eff6ff;color:#1e3a8a;border-radius:12px;padding:8px 11px;margin-bottom:10px}
+.ilist{background:var(--bg);border-radius:18px;padding:2px 10px}
+.irow{display:flex;align-items:flex-start;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.irow:first-child{border-top:0}
+.irow.done{opacity:.6}
+.iday{width:24px;flex:none;font-weight:700;font-size:13px;color:var(--ink2);padding-top:12px}
+.ib-b{flex:1;min-width:0}
+.itags{display:flex;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--ink2);margin:2px 0 4px}
+.itip{font-size:12.5px;line-height:1.35;color:var(--ink2);margin-top:3px}
+.itip.baby{color:#1d4ed8}
+.itip.big{font-size:14px;background:var(--bg);border-radius:12px;padding:8px 11px;margin-top:6px}
+.icur{font-size:12px;color:#b45309;margin-top:4px}
+.iacts{display:flex;flex-direction:column;gap:6px;flex:none}
+.iadd,.iswap{width:38px;height:38px;border-radius:12px;border:0;font-size:20px;line-height:1;cursor:pointer}
+.iadd{background:var(--accent);color:#fff}
+.iswap{background:var(--card);color:var(--ink2);font-size:17px}
+.idone{width:38px;height:38px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:22px;font-weight:700}
+.ifoot{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.ifoot .btn{width:100%}
+html.dark .inote{background:#172554;color:#bfdbfe}
+html.dark .itip.baby{color:#93c5fd}
+html.dark .sugban.fam{background:#3b0a24;color:#f9a8d4}
+html.dark .icur{color:#fbbf24}
+.ihead{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.iwk{display:flex;align-items:center;gap:4px;font-weight:700;font-size:14px;white-space:nowrap}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
@@ -809,7 +842,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -822,6 +855,12 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
   function kw(s){return s.replace(/\bKW (\d+)/g,lang==="es"?"Sem. $1":"Wk $1");}
   var es=function(a,b){return lang==="es"?a:b;};
   var RULES=[
+    [/^(\d+) gesunde Ideen für KW (\d+)$/,function(m){return m[1]+es(" ideas sanas para la semana "," healthy ideas for week ")+m[2];}],
+    [/^✓ (\d+) freie (Abende|Mittage) übernehmen$/,function(m){return "✓ "+es("Añadir "+m[1]+(m[2]==="Abende"?" cenas libres":" mediodías libres"),"Add "+m[1]+(m[2]==="Abende"?" free dinners":" free lunches"));}],
+    [/^(\S+) (\d+)× (Fisch|Geflügel|Fleisch|Hülsenfrüchte|Vegi)$/,function(m){var T={"Fisch":["Pescado","Fish"],"Geflügel":["Ave","Poultry"],"Fleisch":["Carne","Meat"],"Hülsenfrüchte":["Legumbres","Legumes"],"Vegi":["Vegetariano","Veggie"]}[m[3]];return m[1]+" "+m[2]+"× "+es(T[0],T[1]);}],
+    [/^Jetzt geplant: (.+)$/,function(m){return es("Ahora planificado: ","Currently planned: ")+m[1];}],
+    [/^(\d+) Gerichte eingeplant ✓$/,function(m){return m[1]+es(" platos planificados ✓"," dishes planned ✓");}],
+    [/^(Montag|Dienstag|Mittwoch|Donnerstag|Freitag|Samstag|Sonntag): eingeplant ✓$/,function(m){var i=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"].indexOf(m[1]);return es(["Lunes","Martes","Miércoles","Jueves","Viernes","Sábado","Domingo"][i]+": planificado ✓",["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"][i]+": planned ✓");}],
     [/^(\d+) Artikel$/,function(m){return m[1]+es(" artículos"," items");}],
     [/^\+ (\d+) für Gerichte$/,function(m){return "+ "+m[1]+es(" para platos"," for dishes");}],
     [/^(\d+) Zutaten für eure Gerichte$/,function(m){return m[1]+es(" ingredientes para vuestros platos"," ingredients for your dishes");}],
@@ -963,6 +1002,18 @@ window.startApp=function(backend){
   var ART=[
     ["smoothie|shake|saft|juice|lassi|bowl-drink","🥤","#e3f8e8","#a6e3b5"],
     ["pizza","🍕","#ffd9cc","#ffab91"],
+    ["suppe|minestrone|eintopf","🍲","#ffe8d6","#ffc49b"],
+    ["chili","🌶️","#ffe0d9","#ffab91"],
+    ["quesadilla|taco|wrap","🌮","#fff1c4","#ffd25e"],
+    ["falafel|hummus|linsen|dal\\b|kichererbs","🫘","#f3e8d8","#e2c9a6"],
+    ["burger","🍔","#ffe9cc","#ffc98a"],
+    ["nuggets","🍗","#ffe9cc","#ffc98a"],
+    ["frittata|omelette","🍳","#fff6cc","#ffe27a"],
+    ["pfannkuchen|crêpe","🥞","#fff1c4","#ffd25e"],
+    ["wähe|quiche","🥧","#fff1c4","#ffd25e"],
+    ["polenta","🌽","#fff6cc","#ffe27a"],
+    ["forelle|lachs aus|fischstäbli|fischgratin|lachs-küchlein|kabeljau","🐟","#dbeafe","#93c5fd"],
+    ["puffer|rösti","🥔","#fff2c6","#ffd36b"],
     ["pasta|spaghetti|carbonara|bolognes|nudel|hörnli|lasagne|magronen|maccaroni|macaroni|penne|tagliatelle|ravioli|tortellini|spätzli|knöpfli","🍝","#fff2c6","#ffd36b"],
     ["gnocchi","🥔","#fff2c6","#ffd36b"],
     ["rösti|gratin|kartoffelstock|härdöpfel","🥔","#fff0c7","#f7cf7b"],
@@ -1072,6 +1123,8 @@ window.startApp=function(backend){
     h+='<button class="hcard" data-tab="shop"><div class="hc-head"><span class="hc-ic c3">'+ICON.shop+'</span><span class="hc-go">›</span></div><div class="hc-t">Einkauf</div><div class="hc-s">'+(todo.length?todo.length+' Artikel':'Liste leer')+'</div>'+(ndd?'<div class="hc-s needc">+ '+ndd+' für Gerichte</div>':'')+(todo.length?'<div class="mini">'+todo.slice(0,5).map(function(i){return '<span>'+i.cl.icon+'</span>';}).join("")+'</div>':'')+'</button>';
     var js=juicesSorted();
     h+='<button class="hcard" data-tab="recipes"><div class="hc-head"><span class="hc-ic c5">'+ICON.recipes+'</span><span class="hc-go">›</span></div><div class="hc-t">Rezepte</div><div class="hc-s">'+rs.length+' Rezepte</div><div class="mini">'+rs.slice(0,5).map(function(r){return '<span>'+dishEmoji(r.name)+'</span>';}).join("")+'</div></button>';
+    var IP=inspoPlan(0);
+    h+='<button class="hcard wide inspocard" data-a="inspo"><span class="hc-ic c7">✨</span><div class="jc-b"><div class="hc-t">Familien-Menü</div><div class="hc-s">7 gesunde Ideen für KW '+kwOf(IP.wk)+'</div></div><div class="mini">'+IP.days.slice(0,4).map(function(x){return '<span>'+dishEmoji(x.name)+'</span>';}).join("")+'</div><span class="hc-go">›</span></button>';
     h+='<button class="hcard wide juicecard" data-tab="juice"><span class="hc-ic c6">🥤</span><div class="jc-b"><div class="hc-t">Juice</div><div class="hc-s">'+(js.length?js.length+' Säfte & Smoothies':'Säfte & Smoothies')+'</div></div><div class="mini">'+js.slice(0,4).map(function(r){var a=art(r.name);return '<span>'+(a.side||a.e)+'</span>';}).join("")+'</div><span class="hc-go">›</span></button>';
     return h+'</div></div>';
   }
@@ -1127,7 +1180,7 @@ window.startApp=function(backend){
     if(!ui.pv){try{ui.pv=localStorage.getItem("wm-pv")||"A";}catch(x){ui.pv="A";}}
     var V=ui.pv;
     var nA=Object.keys(D.sugg).length,nN=sugList().filter(isNew).length;
-    var vbar='<div class="wtools">'+(nA?'<button class="sugban'+(nN?" hot":"")+'" data-a="showsuggs">💡 '+nA+' Idee'+(nA>1?"n":"")+(nN?' · '+nN+' neu':'')+'</button>':'<button class="sugban ghost" data-a="newsugg">💡 Idee vorschlagen</button>')+'<button class="delall" data-a="clear" title="Alle Gerichte dieser Woche löschen">🗑 Alles löschen</button>'+(isPhone()?'<div class="vseg">'+[["A","☰","Liste"],["B","≡","Agenda"],["C","▦","Bilder"]].map(function(x){return '<button class="'+(V===x[0]?"on":"")+'" data-pv="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'</button>';}).join("")+'</div>':'')+'</div>';
+    var vbar='<div class="wtools">'+(nA?'<button class="sugban'+(nN?" hot":"")+'" data-a="showsuggs">💡 '+nA+' Idee'+(nA>1?"n":"")+(nN?' · '+nN+' neu':'')+'</button>':'<button class="sugban ghost" data-a="newsugg">💡 Idee vorschlagen</button>')+'<button class="sugban fam" data-a="inspo">✨ Familien-Menü</button>'+'<button class="delall" data-a="clear" title="Alle Gerichte dieser Woche löschen">🗑 Alles löschen</button>'+(isPhone()?'<div class="vseg">'+[["A","☰","Liste"],["B","≡","Agenda"],["C","▦","Bilder"]].map(function(x){return '<button class="'+(V===x[0]?"on":"")+'" data-pv="'+x[0]+'" aria-label="'+x[2]+'" title="'+x[2]+'">'+x[1]+'</button>';}).join("")+'</div>':'')+'</div>';
     if(isPhone()&&V==="B")return vbar+renderPlanAgenda(mon,key,w,today);
     if(isPhone()&&V==="C")return vbar+renderPlanMosaic(mon,key,w,today);
     if(isPhone())return vbar+renderPlanCompact(mon,key,w,today);
@@ -1295,6 +1348,111 @@ window.startApp=function(backend){
     h+=g.length?recipeSearch(g.length)+recipeRows(g):'<div class="card empty-state">'+(f==="ext"?'<div style="font-size:40px">🌐</div>Noch keine externen Rezepte. Tippe auf «Rezept importieren» und füge einen Link von Fooby oder einer anderen Rezeptseite ein.':'Noch keine Gerichte.')+'</div>';
     return h;
   }
+  // ---------- Familien-Menü: gesunde, kindgerechte Vorschläge ----------
+  // [Name, Art, Aufwand(1 schnell/2 mittel), Saison(a/w/s), Zutaten, Tipp Kleinkind, Tipp Baby]
+  var IDEAS=[
+    ["Lachs aus dem Ofen mit Kartoffeln und Broccoli","fisch",1,"a","Lachsfilet, Kartoffeln, Broccoli, Zitrone, Olivenöl","Lachs in Flocken zerteilen und auf Gräten prüfen. Broccoli als «Bäumchen» servieren.","Broccoli und Kartoffel ohne Salz weich garen und fein pürieren."],
+    ["Fischstäbli selbstgemacht mit Erbsen-Kartoffelstock","fisch",2,"a","Kabeljaufilet, Paniermehl, Eier, Mehl, Kartoffeln, Erbsen, Milch, Butter","Selber panieren macht Spass – die Kleine darf mithelfen.","Kartoffeln vor Milch und Salz abnehmen und mit etwas Kochwasser pürieren."],
+    ["Mildes Fischcurry mit Reis","fisch",1,"a","Kabeljaufilet, Kokosmilch, Currypaste, Karotten, Zucchetti, Reis","Currypaste sehr sparsam – die Kokosmilch macht es mild und cremig.","Karotte separat ohne Gewürze dämpfen und pürieren."],
+    ["Lachs-Spinat-Pasta","fisch",1,"a","Vollkornpasta, Lachsfilet, Blattspinat, Rahm, Zitrone, Parmesan","Spinat fein hacken, dann fällt er kaum auf.",""],
+    ["Forelle mit Ofengemüse","fisch",2,"a","Forellenfilet, Kartoffeln, Karotten, Pastinaken, Olivenöl, Dill","Gemüse in Stäbchen schneiden – ideal zum Selberessen.","Karotte oder Pastinake ungewürzt weich garen und pürieren."],
+    ["Fisch-Tacos mit Rüeblisalat","fisch",1,"a","Weissfischfilet, Tortillas, Karotten, Joghurt nature, Gurke, Limette","Alles in Schälchen auf den Tisch stellen – jeder füllt selbst.",""],
+    ["Thon-Tomaten-Pasta","fisch",1,"a","Vollkornpasta, Thon, Pelati, Zwiebeln, Oliven, Basilikum","Oliven entsteinen und klein schneiden. Thon für Kinder höchstens 1× pro Woche.",""],
+    ["Lachs-Küchlein mit Gurkensalat","fisch",2,"a","Lachsfilet, Kartoffeln, Eier, Paniermehl, Dill, Gurke, Joghurt nature","Kleine Küchlein formen – die passen gut in Kinderhände.",""],
+    ["Fischgratin mit Kartoffeln und Lauch","fisch",2,"w","Kabeljaufilet, Kartoffeln, Lauch, Rahm, Reibkäse","Mild und weich – ideal für Kleinkinder.","Kartoffel ungewürzt garen und pürieren."],
+
+    ["Poulet-Gemüse-Pfanne mit Reis","gefluegel",1,"a","Pouletbrust, Peperoni, Zucchetti, Karotten, Sojasauce, Reis","Kinderportion abnehmen, bevor die Sojasauce dazukommt – sie ist sehr salzig.","Karotte und Zucchetti vorher ungewürzt dämpfen und pürieren."],
+    ["Ofen-Poulet mit Süsskartoffeln","gefluegel",2,"a","Pouletschenkel, Süsskartoffeln, Karotten, Rosmarin, Olivenöl","Süsskartoffel-Schnitze als «Pommes» anbieten.","Süsskartoffel ungewürzt garen und pürieren – oft ein Liebling."],
+    ["Poulet-Geschnetzeltes mit Nudeln","gefluegel",1,"a","Pouletbrust, Champignons, Rahm, Zwiebeln, Vollkornnudeln","Champignons klein schneiden, Sauce mild halten.",""],
+    ["Truten-Bällchen mit Tomatensauce und Spaghetti","gefluegel",2,"a","Truten-Hackfleisch, Eier, Paniermehl, Pelati, Zwiebeln, Vollkornspaghetti, Parmesan","Bällchen klein formen, Spaghetti kürzer brechen.",""],
+    ["Poulet-Wraps mit Gemüse","gefluegel",1,"a","Pouletbrust, Tortillas, Gurke, Karotten, Mais, Joghurt nature, Salat","Wrap in Scheiben schneiden – sieht aus wie Schnecken.",""],
+    ["Poulet-Kürbis-Curry mit Reis","gefluegel",1,"w","Pouletbrust, Kürbis, Kokosmilch, Currypaste, Reis, Blattspinat","Kürbis macht es leicht süsslich – das mögen Kinder.","Kürbis separat ungewürzt dämpfen und pürieren."],
+    ["Pouletsuppe mit Buchstabennudeln","gefluegel",1,"w","Pouletbrust, Karotten, Sellerie, Lauch, Buchstabennudeln, Bouillon","Buchstaben suchen und den eigenen Namen legen.","Karotte herausnehmen, bevor die Bouillon dazukommt, und pürieren."],
+    ["Chicken Nuggets aus dem Ofen mit Rüebli-Pommes","gefluegel",2,"a","Pouletbrust, Cornflakes, Eier, Mehl, Karotten, Kartoffeln","Gesunde Version vom Lieblingsessen: im Ofen statt frittiert.","Karotten und Kartoffeln ungewürzt garen und pürieren."],
+
+    ["Spaghetti Bolognese mit viel Gemüse","fleisch",1,"a","Rindshackfleisch, Karotten, Sellerie, Zwiebeln, Pelati, Vollkornspaghetti, Parmesan","Karotten und Sellerie fein reiben – sie verschwinden in der Sauce.","Karotte separat ungewürzt dämpfen und pürieren."],
+    ["Hackbraten mit Kartoffelstock","fleisch",2,"w","Rindshackfleisch, Eier, Paniermehl, Zwiebeln, Karotten, Kartoffeln, Milch, Butter","Kartoffelstock mit einem Löffel-Gesicht anrichten.","Kartoffel vor Milch und Salz abnehmen und pürieren."],
+    ["Gemüse-Lasagne mit Hackfleisch","fleisch",2,"a","Lasagneblätter, Rindshackfleisch, Zucchetti, Karotten, Pelati, Milch, Mehl, Mozzarella","Kinderportion gut abkühlen lassen – Lasagne bleibt lange heiss.",""],
+    ["Mildes Chili mit Reis","fleisch",1,"w","Rindshackfleisch, Kidneybohnen, Mais, Peperoni, Pelati, Zwiebeln, Reis, Joghurt nature","Chili erst am Tisch für die Grossen. Ein Klecks Joghurt obendrauf.",""],
+    ["Rindfleisch-Gemüse-Eintopf","fleisch",2,"w","Rindsragout, Kartoffeln, Karotten, Sellerie, Lauch, Bouillon","Lange schmoren, dann ist das Fleisch zart und gut zu kauen.","Kartoffel und Karotte vor der Bouillon herausnehmen und pürieren."],
+    ["Mini-Burger selbstgemacht mit Ofenkartoffeln","fleisch",2,"a","Rindshackfleisch, Burgerbrötchen, Tomaten, Salat, Gurke, Kartoffeln","Mini-Burger machen – die Kleine belegt selbst.",""],
+    ["Ghackets mit Hörnli und Apfelmus","fleisch",1,"a","Rindshackfleisch, Vollkornhörnli, Zwiebeln, Karotten, Apfelmus, Reibkäse","Schweizer Klassiker, den fast alle Kinder lieben.","Apfelmus ohne Zucker ist ein guter erster Brei."],
+
+    ["Linsen-Bolognese mit Spaghetti","huelsen",1,"a","Rote Linsen, Karotten, Zwiebeln, Pelati, Vollkornspaghetti, Parmesan","Rote Linsen zerfallen und fallen kaum auf.","Karotte separat ungewürzt dämpfen und pürieren."],
+    ["Kichererbsen-Spinat-Curry mit Reis","huelsen",1,"a","Kichererbsen, Kokosmilch, Blattspinat, Pelati, Currypaste, Reis","Kichererbsen leicht zerdrücken, dann sind sie gut zu kauen.",""],
+    ["Linsensuppe mit Brot","huelsen",1,"w","Rote Linsen, Karotten, Kartoffeln, Zwiebeln, Bouillon, Brot","Brot in Streifen zum Eintunken.","Karotte und Kartoffel vor der Bouillon herausnehmen und pürieren."],
+    ["Bohnen-Quesadillas","huelsen",1,"a","Tortillas, Kidneybohnen, Mais, Reibkäse, Peperoni, Joghurt nature","In Dreiecke schneiden – wie Pizza.",""],
+    ["Ofen-Falafel mit Joghurt-Dip","huelsen",2,"a","Kichererbsen, Zwiebeln, Petersilie, Pitabrot, Gurke, Cherrytomaten, Joghurt nature","Cherrytomaten vierteln (Verschluckungsgefahr).",""],
+    ["Hummus-Gemüse-Teller mit Pitabrot","huelsen",1,"s","Kichererbsen, Tahini, Zitrone, Karotten, Gurke, Peperoni, Pitabrot","Gemüsestäbchen zum Dippen – Kinder lieben das.",""],
+    ["Erbsen-Risotto","huelsen",2,"a","Risottoreis, Erbsen, Zwiebeln, Bouillon, Parmesan, Butter","Grüne Erbsen zum Picken und Zählen.",""],
+    ["Linsen-Dal mit Süsskartoffel","huelsen",1,"w","Rote Linsen, Süsskartoffeln, Kokosmilch, Zwiebeln, Ingwer, Reis","Mild würzen, Koriander nur für die Grossen.","Süsskartoffel separat ungewürzt dämpfen und pürieren."],
+    ["Minestrone mit weissen Bohnen","huelsen",1,"w","Weisse Bohnen, Karotten, Sellerie, Zucchetti, Pelati, Suppennudeln, Bouillon, Parmesan","Gemüse klein würfeln, Parmesan zum Selberstreuen.","Zucchetti und Karotte ungewürzt dämpfen und pürieren."],
+
+    ["Ofengemüse mit Feta und Couscous","vegi",1,"a","Couscous, Zucchetti, Peperoni, Karotten, Feta, Olivenöl","Bunt mischen und «einen Regenbogen essen».","Karotte ungewürzt dämpfen und pürieren."],
+    ["Kürbissuppe mit Brot","vegi",1,"w","Kürbis, Kartoffeln, Zwiebeln, Bouillon, Rahm, Brot","Kürbiskerne nur für die Grossen (Verschluckungsgefahr).","Kürbis vor der Bouillon herausnehmen und pürieren."],
+    ["Gemüse-Pizza selbstgemacht","vegi",2,"a","Pizzateig, Pelati, Mozzarella, Peperoni, Champignons, Zucchetti, Mais","Die Kleine belegt ihr eigenes Stück.",""],
+    ["Spinat-Lasagne","vegi",2,"a","Lasagneblätter, Blattspinat, Ricotta, Pelati, Mozzarella, Parmesan","Grün macht stark – «Popeye-Lasagne».",""],
+    ["Gemüse-Omelette mit Salat","vegi",1,"a","Eier, Peperoni, Zucchetti, Reibkäse, Milch, Salat, Brot","Eier für Kinder gut durchgaren.",""],
+    ["Pasta mit Tomaten-Gemüse-Sauce","vegi",1,"a","Vollkornpasta, Pelati, Karotten, Zucchetti, Zwiebeln, Parmesan, Basilikum","Gemüse in der Sauce fein pürieren – gut versteckt.","Karotte und Zucchetti ungewürzt dämpfen und pürieren."],
+    ["Kürbis-Risotto","vegi",2,"w","Risottoreis, Kürbis, Zwiebeln, Bouillon, Parmesan, Butter","Cremig und mild – kommt meist gut an.","Kürbis separat ungewürzt dämpfen und pürieren."],
+    ["Kartoffel-Broccoli-Gratin","vegi",2,"w","Kartoffeln, Broccoli, Blumenkohl, Rahm, Milch, Reibkäse","Gratin kurz abkühlen lassen.","Kartoffel und Broccoli ungewürzt dämpfen und pürieren."],
+    ["Gemüse-Rösti mit Spiegelei","vegi",1,"a","Kartoffeln, Zucchetti, Karotten, Eier, Salat","Ei für Kinder gut durchbraten.",""],
+    ["Spinat-Pfannkuchen","vegi",1,"a","Mehl, Milch, Eier, Blattspinat, Reibkäse","Grüne Pfannkuchen aufrollen – das finden Kinder lustig.",""],
+    ["Polenta mit Tomaten-Gemüse","vegi",1,"w","Polenta, Milch, Pelati, Zucchetti, Peperoni, Parmesan","Weiche Polenta ist ideal für kleine Esser.",""],
+    ["Quinoa-Gemüse-Pfanne mit Ei","vegi",1,"a","Quinoa, Broccoli, Karotten, Erbsen, Sojasauce, Eier","Ei als Rührei daruntermischen. Sojasauce erst nach der Kinderportion.",""],
+    ["Gemüsesuppe mit Käsebrot","vegi",1,"w","Karotten, Kartoffeln, Lauch, Sellerie, Bouillon, Brot, Käse","Käsebrot zum Eintunken.","Karotte und Kartoffel vor der Bouillon herausnehmen und pürieren."],
+    ["Tomaten-Mozzarella-Pasta mit Erbsen","vegi",1,"s","Vollkornpasta, Cherrytomaten, Mozzarella, Erbsen, Basilikum, Olivenöl","Cherrytomaten vierteln (Verschluckungsgefahr).",""],
+    ["Gemüsewähe","vegi",2,"a","Kuchenteig, Lauch, Karotten, Eier, Milch, Rahm, Reibkäse","Wähe in Stängeli schneiden.",""],
+    ["Spätzli mit Rüebli und Apfelmus","vegi",1,"w","Spätzli, Karotten, Zwiebeln, Reibkäse, Apfelmus","Klassiker – Rüebli schön weich dünsten.","Karotte ungewürzt dämpfen und pürieren."],
+    ["Gefüllte Peperoni mit Reis","vegi",2,"s","Peperoni, Reis, Feta, Tomaten, Zucchetti","Füllung auch separat anbieten.",""],
+    ["Broccoli-Käse-Nudeln","vegi",1,"a","Vollkornnudeln, Broccoli, Rahm, Reibkäse, Erbsen","Broccoli sehr weich kochen und klein schneiden.","Broccoli ungewürzt dämpfen und pürieren."],
+    ["Ofen-Frittata mit Gemüse","vegi",1,"a","Eier, Kartoffeln, Zucchetti, Peperoni, Reibkäse","In Würfel schneiden – gutes Fingerfood.",""],
+    ["Zucchetti-Puffer mit Joghurt-Dip","vegi",1,"s","Zucchetti, Kartoffeln, Eier, Mehl, Joghurt nature, Salat","Puffer klein machen, dann passen sie in die Hand.","Zucchetti ungewürzt dämpfen und pürieren."]
+  ].map(function(a){return {name:a[0],type:a[1],eff:a[2],season:a[3],ing:a[4].split(/,\s*/),kid:a[5],baby:a[6]};});
+  var ITYPE={fisch:["🐟","Fisch"],gefluegel:["🍗","Geflügel"],fleisch:["🥩","Fleisch"],huelsen:["🫘","Hülsenfrüchte"],vegi:["🥦","Vegi"]};
+  var IPATTERN=["fisch","fisch","gefluegel","fleisch","huelsen","vegi","vegi"];
+  function hashStr(s){var h=2166136261;for(var i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619);}return h>>>0;}
+  function rngOf(seed){var a=seed>>>0;return function(){a=(a+0x6D2B79F5)>>>0;var t=a;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return ((t^(t>>>14))>>>0)/4294967296;};}
+  function sshuffle(arr,rnd){var a=arr.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(rnd()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function inspoState(wk){return (week(wk).inspo)||{};}
+  function babyOn(){try{return localStorage.getItem("wm-baby")!=="0";}catch(e){return true;}}
+  function inspoPlan(off){
+    var wk=weekKey(off),st=inspoState(wk),rnd=rngOf(hashStr(wk)+(st.seed||0)*7919);
+    var mon=monday(off),mth=mon.getMonth(),winter=(mth>=9||mth<=2);
+    var recent={};for(var i=1;i<=3;i++){var ow=week(weekKey(off-i));Object.keys(ow.days||{}).forEach(function(d){MEALS.forEach(function(m){var n=label(slotOf(ow.days,d,m[0]));if(n)recent[n.toLowerCase()]=1;});});}
+    var ok=function(x){return (x.season==="a"||(winter?x.season==="w":x.season==="s"))&&!recent[x.name.toLowerCase()];};
+    var pat;for(var tries=0;tries<30;tries++){pat=sshuffle(IPATTERN,rnd);var bad=false;for(var k=1;k<7;k++)if(pat[k]==="fisch"&&pat[k-1]==="fisch")bad=true;if(!bad)break;}
+    var order={};Object.keys(ITYPE).forEach(function(t){order[t]=sshuffle(IDEAS.filter(function(x){return x.type===t&&ok(x);}),rnd);if(order[t].length<3)order[t]=sshuffle(IDEAS.filter(function(x){return x.type===t;}),rnd);});
+    var pickFor=function(d,used,skip){var t=pat[d],L=order[t].filter(function(x){return !used[x.name];});
+      if(d<5)L=L.filter(function(x){return x.eff===1;}).concat(L.filter(function(x){return x.eff!==1;}));
+      return L.length?L[skip%L.length]:order[t][0];};
+    var res=[],used={};for(var d=0;d<7;d++){var x=pickFor(d,used,0);res.push(x);used[x.name]=1;}
+    var sw=st.swap||{};for(var d2=0;d2<7;d2++){var n=+sw[d2]||0;if(n){var u2={};res.forEach(function(y,j){if(j!==d2)u2[y.name]=1;});res[d2]=pickFor(d2,u2,n);}}
+    return {wk:wk,days:res,meal:st.meal==="mittag"?"mittag":"abend"};
+  }
+  function ideaRecipeId(x){
+    var lx=x.name.toLowerCase(),found=Object.keys(D.recipes).filter(function(k){var r=D.recipes[k];return r&&r.name&&r.name.toLowerCase()===lx;})[0];
+    if(found)return found;
+    var id=db.collection("recipes").doc().id,data={name:x.name,ingredients:x.ing.slice(),tags:[ITYPE[x.type][1],"Familie"],kid:x.kid||null,baby:x.baby||null,origin:"familie"};
+    D.recipes[id]=data;data.id=id;write("recipes/"+id,function(r){var c=JSON.parse(JSON.stringify(data));delete c.id;return r.set(c);});
+    return id;
+  }
+  function adoptIdea(off,d,meal,x){setSlotWeek(weekKey(off),d,meal,{id:ideaRecipeId(x)});}
+  function renderInspo(){
+    var P=inspoPlan(ui.offset),w=week(P.wk),meal=P.meal,bb=babyOn(),kw=kwOf(P.wk);
+    var cnt={};P.days.forEach(function(x){cnt[x.type]=(cnt[x.type]||0)+1;});
+    var h='<div class="ihead"><div><h2>✨ Familien-Menü</h2><div class="muted small">ausgewogen und kindgerecht</div></div><div class="iwk"><button class="wkb" data-iwk="-1" aria-label="Vorherige Woche">‹</button><span>KW '+kw+'</span><button class="wkb" data-iwk="1" aria-label="Nächste Woche">›</button></div></div>';
+    h+='<div class="ibal">'+Object.keys(ITYPE).filter(function(t){return cnt[t];}).map(function(t){return '<span class="ib">'+ITYPE[t][0]+' '+cnt[t]+'× '+ITYPE[t][1]+'</span>';}).join("")+'</div>';
+    h+='<div class="seg iseg">'+MEALS.map(function(m){return '<button class="'+(meal===m[0]?"on":"")+'" data-imeal="'+m[0]+'">Für '+m[1]+'</button>';}).join("")+'</div>';
+    if(bb)h+='<div class="inote">👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.</div>';
+    var free=0;
+    h+='<div class="ilist">'+P.days.map(function(x,d){
+      var cur=slotOf(w.days,d,meal),cn=label(cur),done=cn&&cn.toLowerCase()===x.name.toLowerCase();if(!cn)free++;
+      return '<div class="irow'+(done?" done":"")+'"><div class="iday">'+DAYS[d].slice(0,2)+'</div>'+artHtml(x.name,"rrart")+'<div class="ib-b"><div class="rr-n">'+esc(x.name)+'</div><div class="itags"><span>'+ITYPE[x.type][0]+' '+ITYPE[x.type][1]+'</span><span>⏱ '+(x.eff===1?"bis 30 Min.":"45–60 Min.")+'</span></div><div class="itip">👧 '+esc(x.kid)+'</div>'+(bb&&x.baby?'<div class="itip baby">👶 '+esc(x.baby)+'</div>':'')+(cn&&!done?'<div class="icur">Jetzt geplant: '+esc(cn)+'</div>':'')+'</div><div class="iacts">'+(done?'<span class="idone">✓</span>':'<button class="iadd" data-iadd="'+d+'" aria-label="Übernehmen">+</button><button class="iswap" data-iswap="'+d+'" aria-label="Anderes Gericht">↻</button>')+'</div></div>';
+    }).join("")+'</div>';
+    h+='<div class="ifoot">'+(free?'<button class="btn primary" data-a="inspoall">✓ '+free+' freie '+(meal==="mittag"?"Mittage":"Abende")+' übernehmen</button>':'')+'<button class="btn" data-a="inspore">🔄 Neue Woche mischen</button><label class="sw"><input type="checkbox" data-ibaby'+(bb?" checked":"")+'><span class="swt"></span>Baby-Tipps zeigen</label></div>';
+    return h;
+  }
   var JUICE_SAMPLES=[
     {name:"Grüner Smoothie",ingredients:["Spinat","Banane","Apfel","Ingwer","Zitrone"],tags:["Smoothie"]},
     {name:"Orangen-Karotten-Saft",ingredients:["Orangen","Karotten","Ingwer"],tags:["Saft"]},
@@ -1456,8 +1614,10 @@ window.startApp=function(backend){
       var rsc=srcOf(rv),jj=isJuice(rv);
       h+='<div class="rvhead">'+vis(rv.id,rv.name,"mcart")+'<div style="flex:1;min-width:0"><h2 style="margin:0">'+esc(rv.name)+'</h2><div style="margin-top:6px">'+(rv.tags||[]).map(function(t){return '<span class="tag">'+esc(t)+'</span>';}).join("")+(rv.servings?'<span class="tag">'+esc(rv.servings)+(/^\d+$/.test(rv.servings)?" Pers.":"")+'</span>':'')+(rsc==="ext"?'<span class="tag srct">'+esc(hostLabel(rv))+'</span>':'')+'</div></div></div>';
       if((rv.ingredients||[]).length)h+='<h3 class="gh">Zutaten</h3><div class="mc-ing rv-ing">'+rv.ingredients.map(function(x){return '<span>'+classify(x).icon+' '+esc(x)+'</span>';}).join("")+'</div>';
+      if(rv.kid||rv.baby)h+='<h3 class="gh">Für die Kinder</h3>'+(rv.kid?'<div class="itip big">👧 '+esc(rv.kid)+'</div>':'')+(rv.baby&&babyOn()?'<div class="itip baby big">👶 '+esc(rv.baby)+'</div>':'');
       h+='<div class="rv-acts">'+(rsc==="ext"?'<a class="btn" href="'+esc(rv.url)+'" target="_blank" rel="noopener">Rezept öffnen ↗</a>':'')+(jj?'<button class="btn primary" data-jshop="'+rv.id+'">🛒 Zutaten</button>':'')+'<button class="btn" data-edit="'+rv.id+'">Bearbeiten</button><button class="btn ghost" data-del="'+rv.id+'">Löschen</button></div>';
       h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
+    } else if(m.type==="inspo"){h+=renderInspo();
     } else if(m.type==="shopadd"){h+=shopAddPanel();h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
     } else if(m.type==="shopneed"){h+=shopNeedPanel();h+='<div class="row"><button class="btn primary" data-a="close">Fertig</button></div>';
     } else if(m.type==="suggs"){h+='<h2>Ideen & Vorschläge</h2>'+renderSugg()+'<div class="row"><button class="btn" data-a="close">Schliessen</button></div>';
@@ -1557,6 +1717,9 @@ window.startApp=function(backend){
   }
   var actions={
     logout:function(){backend.logout();},
+    inspo:function(){if(ui.tab==="home")ui.offset=0;open({type:"inspo"});},
+    inspore:function(){var wk=weekKey(ui.offset),st=inspoState(wk);weekPatch(wk,{inspo:{seed:(st.seed||0)+1,swap:{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0}}});render();},
+    inspoall:function(){var P=inspoPlan(ui.offset),w=week(P.wk),n=0;P.days.forEach(function(x,d){if(!label(slotOf(w.days,d,P.meal))){adoptIdea(ui.offset,d,P.meal,x);n++;}});toast(n+" Gerichte eingeplant ✓");render();},
     thisweek:function(){ui.offset=0;render();},
     setpw:function(){open({type:"pw"});},
     mphoto:function(){var m=ui.modal,f=document.querySelector('[data-form="recipe"]');if(f){m.draft={name:f.elements.name.value,ing:f.elements.ing.value,tags:f.elements.tags.value};}pickPhoto(function(src){if(ui.modal!==m)return;m.photo=src;render();restoreDraft(m);});},
@@ -1635,6 +1798,10 @@ window.startApp=function(backend){
     if((el=t.closest("[data-slot]"))){var p=el.dataset.slot.split("|"),sv0=slotOf(week(weekKey(ui.offset)).days,+p[0],p[1]);if(label(sv0))open({type:"day",day:+p[0]});else open({type:"pick",day:+p[0],meal:p[1],q:""});return;}
     if((el=t.closest("[data-theme]"))){if(window.WMTHEME){WMTHEME.set(el.dataset.theme);render();}return;}
     if((el=t.closest("[data-lang]"))){if(window.WMI18N){var wasDe=WMI18N.lang==="de";WMI18N.set(el.dataset.lang);render();}return;}
+    if((el=t.closest("[data-iwk]"))){ui.offset+=+el.dataset.iwk;render();return;}
+    if((el=t.closest("[data-iadd]"))){var P1=inspoPlan(ui.offset),d1=+el.dataset.iadd;adoptIdea(ui.offset,d1,P1.meal,P1.days[d1]);toast(DAYS[d1]+": eingeplant ✓");render();return;}
+    if((el=t.closest("[data-iswap]"))){var wk3=weekKey(ui.offset),st3=inspoState(wk3),d3=el.dataset.iswap,ps={inspo:{swap:{}}};ps.inspo.swap[d3]=((st3.swap||{})[d3]||0)+1;weekPatch(wk3,ps);render();return;}
+    if((el=t.closest("[data-imeal]"))){weekPatch(weekKey(ui.offset),{inspo:{meal:el.dataset.imeal}});render();return;}
     if((el=t.closest("[data-mact]"))){var ma=el.dataset.mact;ui.modal=null;actions[ma]();if(!ui.modal)render();return;}
     if((el=t.closest("[data-pv]"))){ui.pv=el.dataset.pv;try{localStorage.setItem("wm-pv",ui.pv);}catch(x){}render();return;}
     if((el=t.closest("[data-dayopen]"))){open({type:"day",day:+el.dataset.dayopen});return;}
@@ -1679,6 +1846,7 @@ window.startApp=function(backend){
     ui.modal=m.type==="pick"?{type:"day",day:m.day}:null;render();
   }
   document.addEventListener("change",function(e){
+    if(e.target.hasAttribute&&e.target.hasAttribute("data-ibaby")){try{localStorage.setItem("wm-baby",e.target.checked?"1":"0");}catch(x){}render();return;}
     if(e.target.hasAttribute&&e.target.hasAttribute("data-suggestmode")){ui.mode=e.target.checked?"suggest":"set";render();return;}
     if(e.target.dataset&&e.target.dataset.ichk!==undefined&&ui.modal&&ui.modal.items){ui.modal.items[+e.target.dataset.ichk].on=e.target.checked;return;}
     var k=e.target.dataset&&e.target.dataset.chk;if(k===undefined)return;

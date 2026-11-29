@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261129-2332">
+<meta name="app-version" content="20261129-2338">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -740,7 +740,7 @@ window.startApp=function(backend){
       h+='<div class="wrow'+(i>=5?" we":"")+(isT?" today":"")+'"><button class="wd" data-dayopen="'+i+'"><b>'+dn.slice(0,2)+'</b><small>'+d.getDate()+'.'+(d.getMonth()+1)+'.</small>'+(isT?'<i>heute</i>':'')+'</button>';
       MEALS.forEach(function(m){
         var sv=slotOf(w.days,i,m[0]),name=label(sv),sg=sugFor(key,i,m[0]),nn=sg.filter(isNew).length;
-        h+='<button class="wc'+(name?" on":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"wcart"):'<span class="wcart wplus">＋</span>')+'<span class="wcn">'+(name?esc(name):'<span class="muted">frei</span>')+'</span>'+(sv&&sv.by&&name?badge(sv.by,false):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'">'+sg.length+'</span>':'')+'</button>';
+        h+='<button class="wc'+(name?" on":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"wcart"):'<span class="wcart wplus">＋</span>')+'<span class="wcn">'+(name?esc(name):'<span class="muted">frei</span>')+'</span>'+(sv&&sv.by&&name?badge(sv.by,false,true):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'">'+sg.length+'</span>':'')+'</button>';
       });
       h+='</div>';
     });
@@ -756,7 +756,7 @@ window.startApp=function(backend){
         h+='<div class="ag-day'+(isT?" today":"")+'"><button class="ag-dt" data-dayopen="'+i+'"><b>'+DAYS[i].slice(0,2)+'</b><small>'+d.getDate()+'.</small></button><div class="ag-meals">';
         MEALS.forEach(function(m){
           var sv=slotOf(w.days,i,m[0]),name=label(sv),sg=sugFor(key,i,m[0]),nn=sg.filter(isNew).length;
-          h+='<button class="ag-m'+(name?"":" free")+'" data-slot="'+i+'|'+m[0]+'"><span class="ag-ml">'+(m[0]==="mittag"?"☀︎":"☾")+'</span>'+(name?'<span class="ag-e">'+dishEmoji(name)+'</span><span class="ag-n">'+esc(name)+'</span>':'<span class="ag-n muted">'+m[1]+' frei</span>')+(sv&&sv.by&&name?badge(sv.by,false):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'" style="position:static">'+sg.length+'</span>':'')+'</button>';
+          h+='<button class="ag-m'+(name?"":" free")+'" data-slot="'+i+'|'+m[0]+'"><span class="ag-ml">'+(m[0]==="mittag"?"☀︎":"☾")+'</span>'+(name?'<span class="ag-e">'+dishEmoji(name)+'</span><span class="ag-n">'+esc(name)+'</span>':'<span class="ag-n muted">'+m[1]+' frei</span>')+(sv&&sv.by&&name?badge(sv.by,false,true):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'" style="position:static">'+sg.length+'</span>':'')+'</button>';
         });
         h+='</div></div>';
       }
@@ -768,7 +768,7 @@ window.startApp=function(backend){
   function renderPlanMosaic(mon,key,w,today){
     var h='';
     var cell=function(i,m,big){var sv=slotOf(w.days,i,m[0]),name=label(sv),sg=sugFor(key,i,m[0]),nn=sg.filter(isNew).length;
-      return '<button class="mz-c'+(name?"":" free")+(big?" big":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"mz-a"):'<span class="mz-a wplus">＋</span>')+'<span class="mz-n">'+(name?esc(name):'frei')+'</span>'+(sv&&sv.by&&name?badge(sv.by,false):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'">'+sg.length+'</span>':'')+'</button>';};
+      return '<button class="mz-c'+(name?"":" free")+(big?" big":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"mz-a"):'<span class="mz-a wplus">＋</span>')+'<span class="mz-n">'+(name?esc(name):'frei')+'</span>'+(sv&&sv.by&&name?badge(sv.by,false,true):'')+(sg.length?'<span class="wsg'+(nn?" hot":"")+'">'+sg.length+'</span>':'')+'</button>';};
     h+='<div class="mz card"><div class="mz-row head"><span></span>';
     for(var i=0;i<5;i++){var d=new Date(mon);d.setDate(mon.getDate()+i);var isT=d.getTime()===today.getTime();h+='<button class="mz-d'+(isT?" today":"")+'" data-dayopen="'+i+'"><b>'+DAYS[i].slice(0,2)+'</b><small>'+d.getDate()+'.</small></button>';}
     h+='</div>';
@@ -795,7 +795,7 @@ window.startApp=function(backend){
       MEALS.forEach(function(m){
         var name=label(slotOf(w.days,i,m[0])),sg=sugFor(key,i,m[0]),nn=sg.filter(isNew).length;
         var sv=slotOf(w.days,i,m[0]);
-        h+='<button class="slot'+(name?" filled hasph":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"sph"):'')+'<span class="meal">'+m[1]+(name&&sv&&sv.by?badge(sv.by,false):'')+'</span>'+(name?'<span class="dish">'+esc(name)+'</span>':'<span class="empty">Hinzufügen</span>')+(sg.length?'<span class="chip'+(nn?" hot":"")+'">'+sg.length+' Vorschlag'+(sg.length>1?"e":"")+'</span>':'')+'</button>';
+        h+='<button class="slot'+(name?" filled hasph":"")+'" data-slot="'+i+'|'+m[0]+'">'+(name?vis(sv&&sv.id,name,"sph"):'')+'<span class="meal">'+m[1]+(name&&sv&&sv.by?badge(sv.by,false,true):'')+'</span>'+(name?'<span class="dish">'+esc(name)+'</span>':'<span class="empty">Hinzufügen</span>')+(sg.length?'<span class="chip'+(nn?" hot":"")+'">'+sg.length+' Vorschlag'+(sg.length>1?"e":"")+'</span>':'')+'</button>';
       });
       h+='</section>';
     });
@@ -1102,7 +1102,7 @@ window.startApp=function(backend){
         var v=slotOf(dw.days,m.day,ml[0]),n=label(v),r=v&&v.id?recipe(v.id):null,sg=sugFor(dk,m.day,ml[0]);
         if(!n){h+='<button class="mcard empty" data-pickslot="'+m.day+'|'+ml[0]+'"><span class="meal">'+ml[1]+'</span><span class="mc-add">＋ Gericht wählen</span></button>';}
         else{
-          h+='<div class="mcard">'+vis(v.id,n,"mcart")+'<div class="mc-body"><div class="meal">'+ml[1]+(v.by?badge(v.by,false):'')+'</div><div class="mc-name">'+esc(n)+'</div>';
+          h+='<div class="mcard">'+vis(v.id,n,"mcart")+'<div class="mc-body"><div class="meal">'+ml[1]+(v.by?badge(v.by,false,true):'')+'</div><div class="mc-name">'+esc(n)+'</div>';
           if(r&&r.ingredients&&r.ingredients.length)h+='<div class="mc-ing">'+r.ingredients.slice(0,8).map(function(x){return '<span>'+classify(x).icon+' '+esc(x)+'</span>';}).join("")+(r.ingredients.length>8?'<span>+'+(r.ingredients.length-8)+'</span>':'')+'</div>';
           h+='<div class="mc-acts"><button class="btn sm primary" data-pickslot="'+m.day+'|'+ml[0]+'">Ändern</button>'+(r&&r.url&&/^https:\/\//.test(r.url)?'<a class="btn sm" href="'+esc(r.url)+'" target="_blank" rel="noopener">Rezept ↗</a>':'')+'<button class="btn sm ghost" data-clearslot="'+m.day+'|'+ml[0]+'">Leeren</button></div></div></div>';
         }

@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-0012">
+<meta name="app-version" content="20261130-0019">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -801,7 +801,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -1157,11 +1157,23 @@ window.startApp=function(backend){
     groups.forEach(function(g){if(!g[1].length)return;h+='<h3 class="gh">'+esc(g[0])+'</h3><div class="sugs">'+g[1].map(function(s){return sugCard(s,false);}).join("")+'</div>';});
     return h;
   }
+  // ---------- Doppelte Zutaten erkennen ----------
+  var SYN={"rüebli":"karotten","karotte":"karotten","möhre":"karotten","möhren":"karotten","zwiebel":"zwiebeln","tomate":"tomaten","kartoffel":"kartoffeln","härdöpfel":"kartoffeln","ei":"eier","zitrone":"zitronen","limette":"limetten","knoblauchzehe":"knoblauch","knoblauchzehen":"knoblauch","zehe knoblauch":"knoblauch","zehen knoblauch":"knoblauch","zucchini":"zucchetti","zucchino":"zucchetti","champignon":"champignons","gurken":"gurke","salatgurke":"gurke","apfel":"äpfel","banane":"bananen","orange":"orangen","peperoncino":"chili","chilischote":"chili","frühlingszwiebel":"frühlingszwiebeln","schalotte":"schalotten","aubergine":"aubergine","auberginen":"aubergine","peperone":"peperoni","rote peperoni":"peperoni","peperoni rot":"peperoni","basilikumblätter":"basilikum","petersilienblätter":"petersilie","blattpetersilie":"petersilie","spaghettini":"spaghetti","pouletbrüstli":"pouletbrust","pouletbrüste":"pouletbrust","lorbeerblatt":"lorbeerblätter","ingwerwurzel":"ingwer","erdbeere":"erdbeeren","himbeere":"himbeeren","heidelbeere":"heidelbeeren","mandarine":"mandarinen","nuss":"nüsse","olive":"oliven"};
+  var ADJ=/^(frische?n?|frisch|gehackte?n?|geriebene?n?|gewürfelte?n?|getrocknete?n?|kleine?n?|grosse?n?|mittelgrosse?n?|feine?n?|reife?n?|gekochte?n?|ganze?n?|halbe?n?|bio|evtl\.?)\s+/;
+  function canon(n){
+    var t=String(n||"").toLowerCase().replace(/\([^)]*\)/g," ").split(",")[0].replace(/\s+/g," ").trim();
+    t=t.replace(/^(ca\.?|etwa)\s+/,"").replace(/^[\d½¼¾⅓⅔.,\/\s-]+/,"").replace(/^(g|kg|dl|cl|ml|l|el|tl|prise|prisen|bund|stk\.?|stück|dose|dosen|pck\.?|becher|scheiben?|zweige?|handvoll|glas|tasse|tassen)\s+/,"");
+    for(var i=0;i<3;i++)t=t.replace(ADJ,"");
+    if(SYN[t])t=SYN[t];
+    else if(/^knoblauch/.test(t))t="knoblauch";
+    return t;
+  }
+  function canonName(n){var c=canon(n),raw=String(n||"").trim();if(c===raw.toLowerCase())return raw;return c.charAt(0).toUpperCase()+c.slice(1);}
   function shopItems(key){
     var w=week(key),map={};
     Object.keys(w.days||{}).forEach(function(i){MEALS.forEach(function(m){
       var v=slotOf(w.days,i,m[0]);if(!v||!v.id)return;var r=recipe(v.id);if(!r)return;
-      (r.ingredients||[]).forEach(function(ing){var k=String(ing).trim();if(!k)return;var kk=k.toLowerCase();if(!map[kk])map[kk]={name:k,dishes:[],by:v.by||null};if(map[kk].dishes.indexOf(r.name)<0)map[kk].dishes.push(r.name);if(v.by&&(!map[kk].by||v.by.t>map[kk].by.t))map[kk].by=v.by;});
+      (r.ingredients||[]).forEach(function(ing){var k=String(ing).trim();if(!k)return;var kk=canon(k);if(!kk)return;if(!map[kk])map[kk]={name:canonName(k),dishes:[],by:v.by||null};if(map[kk].dishes.indexOf(r.name)<0)map[kk].dishes.push(r.name);if(v.by&&(!map[kk].by||v.by.t>map[kk].by.t))map[kk].by=v.by;});
     });});
     return Object.keys(map).sort(function(a,b){return a.localeCompare(b,"de");}).map(function(k){return map[k];});
   }
@@ -1199,10 +1211,10 @@ window.startApp=function(backend){
   }
   function needItems(key){
     var w=week(key),have={},dis=w.dismissed||{};
-    (w.extra||[]).forEach(function(e){have[e.toLowerCase()]=1;});
-    return shopItems(key).filter(function(it){var k=it.name.toLowerCase();return !have[k]&&!dis[k];});
+    (w.extra||[]).forEach(function(e){have[canon(e)]=1;});
+    return shopItems(key).filter(function(it){var k=canon(it.name);return !have[k]&&!dis[k]&&!dis[it.name.toLowerCase()];});
   }
-  function dismissedCount(key){var w=week(key),dis=w.dismissed||{},n=0;shopItems(key).forEach(function(it){if(dis[it.name.toLowerCase()])n++;});return n;}
+  function dismissedCount(key){var w=week(key),dis=w.dismissed||{},n=0;shopItems(key).forEach(function(it){if(dis[canon(it.name)]||dis[it.name.toLowerCase()])n++;});return n;}
   function tile(it){
     var nw=it.by&&it.by.e!==me&&it.by.t>(ui.prevSeen||0);
     return '<button class="tile'+(it.on?" got":"")+(nw?" fresh":"")+'" data-tile="'+esc(it.k)+'" title="'+esc((it.sub?it.sub+" · ":"")+(it.by?"von "+nameOf(it.by.e):""))+'">'+(it.on?"":badge(it.by,nw,true))+'<span class="te">'+it.cl.icon+'</span><span class="tn">'+esc(it.name)+'</span>'+(it.sub?'<span class="tsub">'+esc(it.sub)+'</span>':'')+'</button>';
@@ -1212,7 +1224,7 @@ window.startApp=function(backend){
   var CATICON={};CATITEMS.forEach(function(it){CATICON[it.name.toLowerCase()]=it;});
   function addItem(x,note){
     x=String(x||"").trim();if(!x)return;
-    var key=weekKey(ui.offset),lx=x.toLowerCase(),ex=week(key).extra||[],hit=shopAll(key).filter(function(i){return i.name.toLowerCase()===lx;})[0];
+    var key=weekKey(ui.offset),lx=x.toLowerCase(),ex=week(key).extra||[],cx=canon(x),hit=shopAll(key).filter(function(i){return canon(i.name)===cx;})[0];
     var bb={e:me,t:Date.now()};
     if(hit){if(hit.on){var pc={checked:{},by:{}};pc.checked[hit.k]=null;if(hit.idx!=null)pc.by[hit.k]=bb;weekPatch(key,pc);}else toast("«"+hit.name+"» steht schon auf der Liste.");}
     else{var pb={extra:ex.concat([x]),by:{}};pb.by["x:"+lx]=bb;if(note){pb.note={};pb.note["x:"+lx]=note;}weekPatch(key,pb);}
@@ -1258,7 +1270,7 @@ window.startApp=function(backend){
   function shopNeedPanel(){
     var key=weekKey(ui.offset),need=needItems(key),ndis=dismissedCount(key);
     var h='<h2>Für eure Gerichte</h2><p class="muted small" style="margin:4px 0 12px">Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.</p>';
-    if(need.length)h+='<div class="chips" style="margin-bottom:10px"><button class="pill primary" data-a="needall">Alle übernehmen</button></div><div class="tiles">'+need.sort(function(a,b){return a.name.localeCompare(b.name,"de");}).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(it.name.toLowerCase())+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
+    if(need.length)h+='<div class="chips" style="margin-bottom:10px"><button class="pill primary" data-a="needall">✓ Alle übernehmen</button><button class="pill" data-a="needdismissall">✕ Alles ablehnen</button></div><div class="tiles">'+need.sort(function(a,b){return a.name.localeCompare(b.name,"de");}).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(canon(it.name))+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
     else h+='<div class="card empty-state">Alles erledigt ✓</div>';
     if(ndis)h+='<div class="chips" style="margin-top:12px"><button class="pill" data-a="undismiss">'+ndis+' ausgeblendet – wieder zeigen</button></div>';
     return h;
@@ -1330,7 +1342,7 @@ window.startApp=function(backend){
     var need=needItems(key),ndis=dismissedCount(key);
     if(need.length||ndis){
       h+='<div class="got-head"><h3 class="gh" style="margin:0">Für eure Gerichte</h3>'+(need.length>1?'<button class="pill primary" data-a="needall">Alle übernehmen</button>':'')+'</div>';
-      if(need.length)h+='<p class="muted small needhint">Tippe auf das, was ihr noch kaufen müsst. Mit ✕ blendest du aus, was ihr schon zu Hause habt.</p><div class="tiles">'+need.sort(function(a,b){return a.name.localeCompare(b.name,"de");}).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(it.name.toLowerCase())+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
+      if(need.length)h+='<p class="muted small needhint">Tippe auf das, was ihr noch kaufen müsst. Mit ✕ blendest du aus, was ihr schon zu Hause habt.</p><div class="tiles">'+need.sort(function(a,b){return a.name.localeCompare(b.name,"de");}).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(canon(it.name))+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
       else h+='<p class="muted small">Alles für eure Gerichte ist erledigt ✓</p>';
       if(ndis)h+='<div class="chips" style="margin-top:10px"><button class="pill" data-a="undismiss">'+ndis+' ausgeblendet – wieder zeigen</button></div>';
     }
@@ -1555,6 +1567,7 @@ window.startApp=function(backend){
       if(m.juice)data.cat="juice";
       write("recipes/"+id,function(r){return r.set(data);});ui.modal=null;if(m.juice)ui.tab="juice";else{ui.tab="recipes";ui.recSrc="all";}render();toast("«"+m.name+"» gespeichert ✓");
     },
+    needdismissall:function(){var key=weekKey(ui.offset),need=needItems(key);if(!need.length)return;var pd={dismissed:{}};need.forEach(function(it){pd.dismissed[canon(it.name)]=true;});weekPatch(key,pd);toast("Alle ausgeblendet");},
     needall:function(){var key=weekKey(ui.offset),need=needItems(key);if(!need.length)return;var w=week(key),ex=(w.extra||[]).slice(),pb={extra:null,by:{},note:{}},bb={e:me,t:Date.now()};need.forEach(function(it){var lx=it.name.toLowerCase();ex.push(it.name);pb.by["x:"+lx]=bb;pb.note["x:"+lx]=it.dishes.join(", ");});pb.extra=ex;weekPatch(key,pb);toast(need.length+" Zutaten übernommen");},
     undismiss:function(){var key=weekKey(ui.offset),w=week(key),pd={dismissed:{}};Object.keys(w.dismissed||{}).forEach(function(k){pd.dismissed[k]=null;});weekPatch(key,pd);},
     newjuice:function(){open({type:"recipe",juice:true});},

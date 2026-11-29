@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-0019">
+<meta name="app-version" content="20261130-0023">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -15,7 +15,8 @@
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>:root{
+<style>
+:root{
   --bg:#f6f7f9; --card:#ffffff; --ink:#15181d; --ink2:#4a515c; --muted:#8a919c; --line:#eceef2; --line2:#e2e5ea;
   --accent:#1a8a5a; --accent-ink:#0f6b44; --accent-soft:#e8f5ee; --hot:#ff6a3d; --hot-soft:#fff0ea;
   --r:18px; --r-sm:12px;
@@ -687,6 +688,13 @@ html.dark .rr-go{color:#4a505a}
 html.dark .rf.on{background:#eef0f3;border-color:#eef0f3;color:#111}
 html.dark .rf.on .cnt{color:#555}
 html.dark .rf.ext.on{background:#f97316;border-color:#f97316;color:#fff}
+
+.plist{box-shadow:none;background:var(--bg);padding:2px 8px;margin-bottom:6px}
+.plist .rrow.sel{background:var(--accent-soft);border-radius:12px;box-shadow:inset 0 0 0 2px var(--accent)}
+.plist .rrow.sel .rr-go{color:var(--accent);font-weight:700}
+.plist .rrow .rr-go{font-size:20px;color:var(--accent)}
+.rrow .rrw{position:relative;width:auto;flex:none;display:inline-flex}
+.rrow .rrw .who-b{right:-4px;bottom:-4px;transform:scale(.8)}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
@@ -1480,12 +1488,12 @@ window.startApp=function(backend){
       var src=m.src==="sugg"||m.src==="rec"?m.src:(allS.length?"sugg":"rec"),pf=m.pf||"all";
       h+='<div class="pickhead">'+(m.fromDay?'<button class="wkb big" data-dayopen="'+m.day+'" aria-label="Zurück">‹</button>':'')+'<h2>'+DAYS[m.day]+' · '+(m.meal==="mittag"?"Mittag":"Abend")+'</h2></div>';
       h+='<div class="field" style="margin:10px 0 8px"><input data-filter placeholder="🔍 Gericht suchen …" value="'+esc(m.q||"")+'"></div>';
-      var tileR=function(r){return '<button class="ptile'+(cur.id===r.id?" sel":"")+'" data-pick="'+r.id+'">'+vis(r.id,r.name,"ptart")+(srcOf(r)==="ext"?'<span class="ptf">'+esc(hostLabel(r))+'</span>':'')+'<span class="ptn">'+esc(r.name)+'</span></button>';};
-      var tileS=function(x){var r=x.recipeId?recipe(x.recipeId):null,n=r?r.name:x.text||"?",vv=x.votes||{},up=0;Object.keys(vv).forEach(function(k){if(vv[k]===1)up++;});var wh=x.week?(DAYS[x.day].slice(0,2)+" "+(x.meal==="mittag"?"Mi":"Ab")):"Idee";return '<button class="ptile sug" data-usesugg="'+x.id+'"><span class="svwrap">'+vis(x.recipeId,n,"ptart")+badge({e:x.by,t:x.at},false,true)+'</span><span class="ptn">'+esc(n)+'</span><span class="pts">'+esc(wh)+(up?' · 👍 '+up:'')+'</span></button>';};
+      var tileR=function(r){var ing=r.ingredients||[];return '<button class="rrow'+(cur.id===r.id?" sel":"")+'" data-pick="'+r.id+'">'+vis(r.id,r.name,"rrart")+'<span class="rr-b"><span class="rr-n">'+esc(r.name)+'</span><span class="rr-i">'+esc(ing.slice(0,5).join(", "))+(ing.length>5?" …":"")+'</span></span>'+(srcOf(r)==="ext"?'<span class="rr-src">'+esc(hostLabel(r))+'</span>':'')+'<span class="rr-go">'+(cur.id===r.id?"✓":"+")+'</span></button>';};
+      var tileS=function(x){var r=x.recipeId?recipe(x.recipeId):null,n=r?r.name:x.text||"?",vv=x.votes||{},up=0;Object.keys(vv).forEach(function(k){if(vv[k]===1)up++;});var wh=x.week?(DAYS[x.day].slice(0,2)+" "+(x.meal==="mittag"?"Mi":"Ab")):"Idee";return '<button class="rrow rsug" data-usesugg="'+x.id+'"><span class="svwrap rrw">'+vis(x.recipeId,n,"rrart")+badge({e:x.by,t:x.at},false,true)+'</span><span class="rr-b"><span class="rr-n">'+esc(n)+'</span><span class="rr-i">💡 '+esc(wh)+(up?' · 👍 '+up:'')+'</span></span><span class="rr-go">+</span></button>';};
       if(q){
         var hitsS=allS.filter(function(x){var r=x.recipeId?recipe(x.recipeId):null;return String(r?r.name:x.text||"").toLowerCase().indexOf(q)>=0;});
         var hitsR=recipesSorted().filter(function(r){return r.name.toLowerCase().indexOf(q)>=0;});
-        h+='<div class="pgrid">'+hitsS.map(tileS).join("")+hitsR.map(tileR).join("")+'</div>';
+        if(hitsS.length||hitsR.length)h+='<div class="rlist plist">'+hitsS.map(tileS).join("")+hitsR.map(tileR).join("")+'</div>';
         if(!hitsS.length&&!hitsR.length)h+='<p class="muted" style="text-align:center">Nichts gefunden. Unten kannst du «'+esc(m.q)+'» als eigenen Eintrag übernehmen.</p>';
       }else{
         var nAllR=G2.own.length+G2.ext.length;var segs=[["sugg","Vorschläge",allS.length],["rec","Rezepte",nAllR]];
@@ -1493,7 +1501,7 @@ window.startApp=function(backend){
         if(src==="rec"&&G2.ext.length)h+=srcFilter(pf,"data-pf",{all:nAllR,own:G2.own.length,ext:G2.ext.length});
         var recL=pf==="own"?G2.own:pf==="ext"?G2.ext:recipesSorted();
         var items=src==="sugg"?allS.map(tileS):recL.map(tileR);
-        h+=items.length?'<div class="pgrid">'+items.join("")+'</div>':'<p class="muted" style="text-align:center;padding:20px 0">'+(src==="sugg"?"Noch keine Vorschläge.":"Hier ist noch nichts.")+'</p>';
+        h+=items.length?'<div class="rlist plist">'+items.join("")+'</div>':'<p class="muted" style="text-align:center;padding:20px 0">'+(src==="sugg"?"Noch keine Vorschläge.":"Hier ist noch nichts.")+'</p>';
       }
       h+='<div class="pickfoot"><form data-form="free" class="freeline"><input name="t" placeholder="Etwas anderes, z. B. Auswärts, Resten" value="'+esc(q&&!recipesSorted().some(function(r){return r.name.toLowerCase()===q;})?m.q:"")+'"><button class="btn sm">OK</button></form><label class="sw"><input type="checkbox" data-suggestmode'+(ui.mode==="suggest"?" checked":"")+'><span class="swt"></span>Nur als Vorschlag eintragen</label></div>';
     } else if(m.type==="newsugg"){

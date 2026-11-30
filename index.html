@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-1114">
+<meta name="app-version" content="20261130-1120">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -773,6 +773,49 @@ html.dark .sbadge{background:#22a05a}
 .pk .ico{vertical-align:top}
 .pko{position:absolute;right:-.2em;bottom:-.08em;font-size:.5em;font-style:normal;line-height:1;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
 .tile .te .pk{vertical-align:middle}
+
+/* Karten & Gutscheine */
+.shoptop{display:flex;gap:10px;align-items:stretch}
+.shoptop .addbig{flex:1;margin-bottom:0}
+.walletbtn{position:relative;border:0;border-radius:18px;background:var(--card);box-shadow:var(--shadow);padding:6px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:74px;cursor:pointer;color:var(--ink)}
+.wb-i{font-size:24px;line-height:1}.wb-t{font-size:12px;font-weight:700;color:var(--ink2)}
+.wb-n{position:absolute;top:-5px;right:-5px;background:#f59e0b;color:#fff;font-size:11px;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;padding:0 5px;border:2px solid var(--bg)}
+.shoptop+*{margin-top:14px}
+.wcards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wcbtn{border:0;padding:0;background:none;cursor:pointer}
+.wcard{position:relative;aspect-ratio:1.586/1;border-radius:14px;padding:10px 12px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;box-shadow:0 4px 12px rgba(0,0,0,.18);overflow:hidden}
+.wcard::after{content:"";position:absolute;inset:0;background:linear-gradient(160deg,rgba(255,255,255,.28),rgba(255,255,255,0) 45%)}
+.wc-n{font-weight:800;font-size:16px;letter-spacing:.01em}
+.wc-num{font-family:ui-monospace,Menlo,monospace;font-size:11px;opacity:.9}
+.wc-chip{position:absolute;right:12px;top:12px;width:22px;height:16px;border-radius:4px;background:linear-gradient(135deg,#f5d77a,#c8a03a)}
+.wcard.big{max-width:340px;margin:0 auto 14px;padding:16px 18px}
+.wcard.big .wc-n{font-size:22px}.wcard.big .wc-num{font-size:14px;white-space:nowrap}
+.wc-num{white-space:nowrap}
+.wcadd{aspect-ratio:1.586/1;border-radius:14px;border:2px dashed var(--c,#9aa3af);color:var(--c,#6b7280);background:transparent;font-weight:700;font-size:14px;cursor:pointer}
+.wcadd.other{--c:#9aa3af}
+.btn.wide{width:100%}
+.vlist{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.vrow{position:relative;display:flex;align-items:center;gap:12px;border:0;background:var(--bg);border-radius:14px;padding:8px;text-align:left;cursor:pointer;box-shadow:inset 0 0 0 1.5px #cdd3db}
+.vrow img,.vph{width:56px;height:56px;border-radius:10px;object-fit:cover;flex:none;background:#fff;display:flex;align-items:center;justify-content:center;font-size:26px}
+.vr-b{display:flex;flex-direction:column;min-width:0;flex:1}
+.vr-t{font-weight:700}.vr-s{font-size:12.5px;color:var(--ink2)}
+.vrow.soon{box-shadow:inset 0 0 0 2px #f59e0b}.vrow.soon .vr-s{color:#b45309;font-weight:600}
+.vrow.exp{opacity:.55}.vrow.exp .vr-s{color:#b91c1c}
+.cardform .seg{margin:6px 0 10px}
+.fl{display:flex;flex-direction:column;gap:5px;margin:12px 0 6px;font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fl input{border:1.5px solid #cdd3db;border-radius:12px;padding:11px 12px;font-size:16px;background:#fff;color:var(--ink);text-transform:none;letter-spacing:0;font-weight:500}
+.bcwrap{background:#fff;border-radius:12px;padding:10px;margin:8px 0;box-shadow:inset 0 0 0 1px #e5e7eb}
+.bcwrap .bc{width:100%;height:90px;display:block}
+.bcwrap.big .bc{height:140px}
+.cfph{display:flex;align-items:center;gap:10px}.cfph img{width:110px;border-radius:10px}
+.mrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.mrow .btn{flex:1}
+.btn.danger{color:#b91c1c}
+.wshow{display:flex;flex-direction:column}
+.wsimg{width:100%;border-radius:14px;margin-top:10px;background:#fff}
+.vfimg{width:100%;max-height:240px;object-fit:contain;border-radius:12px;background:#f5f7f9}
+html.dark .walletbtn{background:var(--card)}
+html.dark .vrow{box-shadow:inset 0 0 0 1.5px #474e5a}
+html.dark .fl input{background:var(--card);border-color:#474e5a}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
@@ -887,7 +930,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Saison":["Temporada","In season"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Karten":["Tarjetas", "Cards"],"💳 Karten & Gutscheine":["💳 Tarjetas y vales", "💳 Cards & vouchers"],"Kundenkarten":["Tarjetas de cliente", "Loyalty cards"],"Gutscheine":["Vales", "Vouchers"],"＋ Andere Karte":["＋ Otra tarjeta", "＋ Other card"],"📷 Gutschein fotografieren":["📷 Fotografiar vale", "📷 Photograph voucher"],"Noch keine Gutscheine.":["Aún no hay vales.", "No vouchers yet."],"Karte hinzufügen":["Añadir tarjeta", "Add card"],"Karte bearbeiten":["Editar tarjeta", "Edit card"],"Andere":["Otra", "Other"],"Name":["Nombre", "Name"],"Kartennummer":["Número de tarjeta", "Card number"],"Nummer unter dem Strichcode":["Número bajo el código de barras", "Number below the barcode"],"z. B. Manor, IKEA Family":["p. ej. Manor, IKEA Family", "e.g. Manor, IKEA Family"],"Foto der Karte (optional)":["Foto de la tarjeta (opcional)", "Photo of the card (optional)"],"📷 Karte fotografieren":["📷 Fotografiar tarjeta", "📷 Photograph card"],"Foto entfernen":["Quitar foto", "Remove photo"],"Tipp: Die Nummer reicht – die App zeigt daraus den Strichcode für die Kasse an.":["Consejo: basta con el número – la app genera el código de barras para la caja.", "Tip: the number is enough – the app shows the barcode for the checkout."],"Speichern":["Guardar", "Save"],"An der Kasse den Strichcode an den Scanner halten. Bildschirm hell stellen hilft.":["En la caja, acerca el código al escáner. Ayuda subir el brillo.", "At the checkout, hold the barcode to the scanner. A bright screen helps."],"Bearbeiten":["Editar", "Edit"],"Löschen":["Eliminar", "Delete"],"Noch keine Nummer oder kein Foto.":["Aún sin número ni foto.", "No number or photo yet."],"Gutschein ablegen":["Guardar vale", "Save voucher"],"Titel":["Título", "Title"],"z. B. 20% auf Fleisch":["p. ej. 20% en carne", "e.g. 20% off meat"],"Laden":["Tienda", "Shop"],"Gültig bis (optional)":["Válido hasta (opcional)", "Valid until (optional)"],"✓ Eingelöst":["✓ Canjeado", "✓ Redeemed"],"Gutschein":["Vale", "Voucher"],"Gutschein eingelöst ✓":["Vale canjeado ✓", "Voucher redeemed ✓"],"Gutschein gespeichert ✓":["Vale guardado ✓", "Voucher saved ✓"],"Karte gespeichert ✓":["Tarjeta guardada ✓", "Card saved ✓"],"Karte löschen?":["¿Eliminar tarjeta?", "Delete card?"],"Gutschein löschen?":["¿Eliminar vale?", "Delete voucher?"],"Die Karte wird für euch beide entfernt.":["La tarjeta se elimina para los dos.", "The card is removed for both of you."],"Der Gutschein wird für euch beide entfernt.":["El vale se elimina para los dos.", "The voucher is removed for both of you."],"Bitte Nummer eingeben oder ein Foto machen.":["Introduce el número o haz una foto.", "Please enter the number or take a photo."],"abgelaufen":["caducado", "expired"],"läuft heute ab":["caduca hoy", "expires today"],"noch 1 Tag":["queda 1 día", "1 day left"],"Foto":["Foto", "Photo"],"Saison":["Temporada","In season"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -905,6 +948,8 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
   var PROD2={"Schinken": ["Jamón", "Ham"], "Öl": ["Aceite", "Oil"], "Sahne": ["Nata", "Cream"], "Wasser": ["Agua", "Water"], "Weisswein": ["Vino blanco", "White wine"], "Rotwein": ["Vino tinto", "Red wine"], "Gewürze": ["Especias", "Spices"], "Kräuter": ["Hierbas", "Herbs"], "Nudeln": ["Fideos", "Noodles"], "Pasta": ["Pasta", "Pasta"], "Fleisch": ["Carne", "Meat"], "Fisch": ["Pescado", "Fish"], "Obst": ["Fruta", "Fruit"], "Früchte": ["Frutas", "Fruit"], "Beeren": ["Frutos rojos", "Berries"], "Nüsse": ["Frutos secos", "Nuts"], "Brötchen": ["Panecillos", "Rolls"], "Toast": ["Tostada", "Toast"], "Kalbfleisch": ["Ternera lechal", "Veal"], "Rindfleisch": ["Ternera", "Beef"], "Schweinefleisch": ["Cerdo", "Pork"], "Poulet": ["Pollo", "Chicken"], "Hähnchen": ["Pollo", "Chicken"], "Zucchini": ["Calabacín", "Courgette"], "Paprikaschote": ["Pimiento", "Pepper"], "Karotte": ["Zanahoria", "Carrot"], "Zwiebel": ["Cebolla", "Onion"], "Ei": ["Huevo", "Egg"], "Kartoffel": ["Patata", "Potato"], "Tomate": ["Tomate", "Tomato"], "Rüebli": ["Zanahorias", "Carrots"], "Schlagrahm": ["Nata montada", "Whipped cream"], "Joghurt": ["Yogur", "Yoghurt"], "Frischkäse": ["Queso crema", "Cream cheese"], "Vanille": ["Vainilla", "Vanilla"], "Hafer": ["Avena", "Oats"], "Gnocchi": ["Ñoquis", "Gnocchi"], "Spinat": ["Espinacas", "Spinach"], "Kaffee": ["Café", "Coffee"], "Tee": ["Té", "Tea"], "Saft": ["Zumo", "Juice"], "Wein": ["Vino", "Wine"], "Getränke": ["Bebidas", "Drinks"], "Gemüsebrühe": ["Caldo de verduras", "Vegetable stock"], "Brühe": ["Caldo", "Stock"], "Sauce": ["Salsa", "Sauce"]};Object.keys(PROD2).forEach(function(k){if(!PROD[k])PROD[k]=PROD2[k];if(!X[k])X[k]=PROD2[k];});
   var PL={};Object.keys(PROD).forEach(function(k){PL[k.toLowerCase()]=k;});
   var RULES=[
+    [/^noch (\d+) Tage$/,function(m){return es("quedan "+m[1]+" días",m[1]+" days left");}],
+    [/^bis (\d+\.\d+\.\d+)$/,function(m){return es("hasta ","until ")+m[1];}],
     [/^Alle (\d+) zeigen$/,function(m){return es("Mostrar los "+m[1],"Show all "+m[1]);}],
     [/^(\d+) gesunde Ideen für KW (\d+)$/,function(m){return m[1]+es(" ideas sanas para la semana "," healthy ideas for week ")+m[2];}],
     [/^✓ (\d+) freie (Abende|Mittage) übernehmen$/,function(m){return "✓ "+es("Añadir "+m[1]+(m[2]==="Abende"?" cenas libres":" mediodías libres"),"Add "+m[1]+(m[2]==="Abende"?" free dinners":" free lunches"));}],
@@ -989,7 +1034,7 @@ window.startApp=function(backend){
   "use strict";
   var DAYS=["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
   var MEALS=[["mittag","Mittag"],["abend","Abend"]];
-  var D={recipes:{},templates:{},weeks:{},sugg:{},images:{},hist:{}};
+  var D={recipes:{},templates:{},weeks:{},sugg:{},images:{},hist:{},wallet:{}};
   var loaded={recipes:false,templates:false,weeks:false,sugg:false};
   var ui={tab:"home",offset:0,modal:null,mode:"set"};
   var db=null,user=null,me=null,readOnly=false,conn="connecting",names={},asked={};
@@ -1109,12 +1154,13 @@ window.startApp=function(backend){
   function vis(rid,name,cls){var p=photoOf(rid);return p?'<img class="'+(cls||"vis")+'" src="'+p+'" alt="" loading="lazy">':artHtml(name,cls||"vis");}
   var photoIn=document.createElement("input");photoIn.type="file";photoIn.accept="image/*";photoIn.style.display="none";document.body.appendChild(photoIn);
   var photoCb=null;
-  function pickPhoto(cb){photoCb=cb;photoIn.value="";photoIn.click();}
+  var photoMax=560;
+  function pickPhoto(cb,max){photoCb=cb;photoMax=max||560;photoIn.value="";photoIn.click();}
   photoIn.addEventListener("change",function(){var f=photoIn.files&&photoIn.files[0];if(!f||!photoCb)return;var cb=photoCb;photoCb=null;
     toast("Foto wird vorbereitet …");
     var url=URL.createObjectURL(f),img=new Image();
-    img.onload=function(){var M=560,w=img.naturalWidth,h=img.naturalHeight,sc=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);
-      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL("image/jpeg",0.72));};
+    img.onload=function(){var M=photoMax,q=M>600?0.82:0.72,w=img.naturalWidth,h=img.naturalHeight,sc=Math.min(1,M/Math.max(w,h));var c=document.createElement("canvas");c.width=Math.round(w*sc);c.height=Math.round(h*sc);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(url);cb(c.toDataURL("image/jpeg",q));};
     img.onerror=function(){URL.revokeObjectURL(url);toast("Dieses Bild kann nicht gelesen werden.");};
     img.src=url;});
   function savePhoto(rid,src){if(src)write("images/"+rid,function(r){return r.set({src:src});});else write("images/"+rid,function(r){return r.delete();});}
@@ -1398,7 +1444,8 @@ window.startApp=function(backend){
   }
   function renderShopSimple(){
     var key=weekKey(ui.offset),all=shopAll(key),todo=all.filter(function(i){return !i.on;}),need=needItems(key);
-    var h='<button class="addbig" data-a="shopadd"><span>＋</span> Hinzufügen'+(need.length?'<span class="addneed">🍳 '+need.length+'</span>':'')+'</button>';
+    var nv=activeVouchers().length;
+    var h='<div class="shoptop"><button class="addbig" data-a="shopadd"><span>＋</span> Hinzufügen'+(need.length?'<span class="addneed">🍳 '+need.length+'</span>':'')+'</button><button class="walletbtn" data-a="wallet"><span class="wb-i">💳</span><span class="wb-t">Karten</span>'+(nv?'<b class="wb-n">'+nv+'</b>':'')+'</button></div>';
     if(!todo.length)h+='<div class="card empty-state"><div style="font-size:40px">🧺</div>'+(all.length?'Alles eingekauft!':'Die Liste ist leer.')+'</div>';
     else{
       h+='<div class="shop-head"><div><b>'+todo.length+'</b> <span class="muted">Artikel</span></div><div class="chips" style="margin:0">'+(wakeOK?'<button class="pill wakepill'+(wakeLock&&ui.wake!==false?" on":"")+(ui.wake===false?" off":"")+'" data-a="togglewake" title="Bildschirm bleibt beim Einkaufen an">'+(ui.wake===false?"☾ Bildschirm normal":"☀︎ Bildschirm bleibt an")+'</button>':'')+'<button class="pill sharepill" data-a="copyshop">📤 Teilen</button></div></div>';
@@ -1557,6 +1604,77 @@ window.startApp=function(backend){
       return '<div class="irow'+(done?" done":"")+'"><div class="iday">'+DAYS[d].slice(0,2)+'</div>'+artHtml(x.name,"rrart")+'<div class="ib-b"><div class="rr-n">'+esc(x.name)+'</div><div class="itags"><span>'+ITYPE[x.type][0]+' '+ITYPE[x.type][1]+'</span><span>⏱ '+(x.eff===1?"bis 30 Min.":"45–60 Min.")+'</span></div><div class="itip">👧 '+esc(x.kid)+'</div>'+(bb&&x.baby?'<div class="itip baby">👶 '+esc(x.baby)+'</div>':'')+(cn&&!done?'<div class="icur">Jetzt geplant: '+esc(cn)+'</div>':'')+'</div><div class="iacts">'+(done?'<span class="idone">✓</span>':'<button class="iadd" data-iadd="'+d+'" aria-label="Übernehmen">+</button><button class="iswap" data-iswap="'+d+'" aria-label="Anderes Gericht">↻</button>')+'</div></div>';
     }).join("")+'</div>';
     h+='<div class="ifoot">'+(free?'<button class="btn primary" data-a="inspoall">✓ '+free+' freie '+(meal==="mittag"?"Mittage":"Abende")+' übernehmen</button>':'')+'<button class="btn" data-a="inspore">🔄 Neue Woche mischen</button><label class="sw"><input type="checkbox" data-ibaby'+(bb?" checked":"")+'><span class="swt"></span>Baby-Tipps zeigen</label></div>';
+    return h;
+  }
+  // ---------- Karten & Gutscheine ----------
+  var C128=["212222","222122","222221","121223","121322","131222","122213","122312","132212","221213","221312","231212","112232","122132","122231","113222","123122","123221","223211","221132","221231","213212","223112","312131","311222","321122","321221","312212","322112","322211","212123","212321","232121","111323","131123","131321","112313","132113","132311","211313","231113","231311","112133","112331","132131","113123","113321","133121","313121","211331","231131","213113","213311","213131","311123","311321","331121","312113","312311","332111","314111","221411","431111","111224","111422","121124","121421","141122","141221","112214","112412","122114","122411","142112","142211","241211","221114","413111","241112","134111","111242","121142","121241","114212","124112","124211","411212","421112","421211","212141","214121","412121","111143","111341","131141","114113","114311","411113","411311","113141","114131","311141","411131","211412","211214","211232","2331112"];
+  var EAN_L=["0001101","0011001","0010011","0111101","0100011","0110001","0101111","0111011","0110111","0001011"],EAN_G=["0100111","0110011","0011011","0100001","0011101","0111001","0000101","0010001","0001001","0010111"],EAN_R=["1110010","1100110","1101100","1000010","1011100","1001110","1010000","1000100","1001000","1110100"],EAN_P=["LLLLLL","LLGLGG","LLGGLG","LLGGGL","LGLLGG","LGGLLG","LGGGLL","LGLGLG","LGLGGL","LGGLGL"];
+  function eanOk(n){if(!/^\d{13}$/.test(n))return false;var s=0;for(var i=0;i<12;i++)s+=(+n[i])*(i%2?3:1);return (10-s%10)%10===+n[12];}
+  function barsSvg(mods,label){ // mods: Folge von 0/1
+    var w=mods.length,h=60,r="";for(var i=0;i<w;){if(mods[i]==="1"){var j=i;while(j<w&&mods[j]==="1")j++;r+='<rect x="'+i+'" y="0" width="'+(j-i)+'" height="'+h+'"/>';i=j;}else i++;}
+    return '<svg class="bc" viewBox="-10 0 '+(w+20)+' '+(h+14)+'" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg"><rect x="-10" y="0" width="'+(w+20)+'" height="'+(h+14)+'" fill="#fff"/><g fill="#000">'+r+'</g><text x="'+(w/2)+'" y="'+(h+11)+'" font-size="10" text-anchor="middle" font-family="monospace" fill="#000">'+esc(label)+'</text></svg>';
+  }
+  function barcode(num){
+    var n=String(num||"").replace(/\s+/g,"");if(!n)return "";
+    if(eanOk(n)){var m="101",p=EAN_P[+n[0]];for(var i=1;i<=6;i++)m+=(p[i-1]==="L"?EAN_L:EAN_G)[+n[i]];m+="01010";for(var k=7;k<=12;k++)m+=EAN_R[+n[k]];m+="101";return barsSvg(m,n);}
+    var vals=[104],sum=104;for(var c=0;c<n.length;c++){var v=n.charCodeAt(c)-32;if(v<0||v>94)v=0;vals.push(v);sum+=v*(c+1);}vals.push(sum%103);vals.push(106);
+    var mods="";vals.forEach(function(v){var pat=C128[v];for(var q=0;q<pat.length;q++)mods+=new Array(+pat[q]+1).join(q%2?"0":"1");});
+    return barsSvg(mods,n);
+  }
+  var CARDT={cumulus:{name:"Cumulus",bg:"linear-gradient(135deg,#ff8a1f,#ff5a00)",fg:"#fff"},supercard:{name:"Supercard",bg:"linear-gradient(135deg,#ff3b2f,#d4001a)",fg:"#fff"},other:{name:"Karte",bg:"linear-gradient(135deg,#5b6b8c,#2f3a52)",fg:"#fff"}};
+  function wItems(kind){return Object.keys(D.wallet).map(function(k){return D.wallet[k];}).filter(function(x){return x&&x.kind===kind;});}
+  function wImg(x){var s=x&&x.img;return (typeof s==="string"&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(s))?s:null;}
+  function daysLeft(d){if(!d)return null;var t=new Date(d+"T23:59:59"),n=new Date();return Math.ceil((t-n)/86400000);}
+  function expLabel(d){var n=daysLeft(d);if(n===null)return "";if(n<0)return "abgelaufen";if(n===0)return "läuft heute ab";if(n===1)return "noch 1 Tag";return n<=30?"noch "+n+" Tage":"bis "+fmtDate(d);}
+  function fmtDate(d){var p=String(d).split("-");return p.length===3?(+p[2])+"."+(+p[1])+"."+p[0]:d;}
+  function activeVouchers(){return wItems("voucher").filter(function(v){var n=daysLeft(v.exp);return n===null||n>=0;});}
+  function cardFace(c,big){var t=CARDT[c.type]||CARDT.other;return '<div class="wcard'+(big?" big":"")+'" style="background:'+t.bg+';color:'+t.fg+'"><span class="wc-n">'+esc(c.type==="other"?(c.name||t.name):t.name)+'</span><span class="wc-num">'+esc(c.number?String(c.number).replace(/(\d{4})(?=\d)/g,"$1 "):"Foto")+'</span><span class="wc-chip"></span></div>';}
+  function renderWallet(){
+    var cards=wItems("card"),vs=wItems("voucher").sort(function(a,b){return (a.exp||"9999").localeCompare(b.exp||"9999");});
+    var h='<h2>💳 Karten & Gutscheine</h2><h3 class="gh">Kundenkarten</h3><div class="wcards">';
+    cards.sort(function(a,b){var o={cumulus:0,supercard:1,other:2},x=a.type in o?o[a.type]:2,y=b.type in o?o[b.type]:2;return x-y;}).forEach(function(c){h+='<button class="wcbtn" data-wshow="'+c.id+'">'+cardFace(c)+'</button>';});
+    ["cumulus","supercard"].forEach(function(t){if(!cards.some(function(c){return c.type===t;}))h+='<button class="wcadd" data-wadd="'+t+'" style="--c:'+(t==="cumulus"?"#ff6a00":"#e2001a")+'">＋ '+CARDT[t].name+'</button>';});
+    h+='<button class="wcadd other" data-wadd="other">＋ Andere Karte</button></div>';
+    h+='<h3 class="gh">Gutscheine</h3><button class="btn primary wide" data-a="vphoto">📷 Gutschein fotografieren</button>';
+    if(vs.length)h+='<div class="vlist">'+vs.map(function(v){var n=daysLeft(v.exp),cls=n===null?"":n<0?" exp":n<=3?" soon":"";var im=wImg(v);return '<button class="vrow'+cls+'" data-vshow="'+v.id+'">'+(im?'<img src="'+im+'" alt="">':'<span class="vph">🎟️</span>')+'<span class="vr-b"><span class="vr-t">'+esc(v.title||"Gutschein")+'</span><span class="vr-s">'+esc([v.store,expLabel(v.exp)].filter(Boolean).join(" · "))+'</span></span>'+badge(v.by?{e:v.by,t:v.at||0}:null,false,true)+'</button>';}).join("")+'</div>';
+    else h+='<p class="muted small" style="margin-top:10px">Noch keine Gutscheine.</p>';
+    return h;
+  }
+  function cfKeep(){var f=document.querySelector('form[data-form="card"]'),m=ui.modal;if(!f||!m)return;if(f.elements.nm)m.name=f.elements.nm.value;if(f.elements.num)m.number=f.elements.num.value.trim();var vf=document.querySelector('form[data-form="voucher"]');}
+  function vfKeep(){var f=document.querySelector('form[data-form="voucher"]'),m=ui.modal;if(!f||!m)return;m.title=f.elements.ti.value;m.exp=f.elements.ex.value;}
+  function renderCardForm(m){
+    var t=m.ctype||"cumulus",ph=m.img;
+    var h='<h2>'+(m.id?"Karte bearbeiten":"Karte hinzufügen")+'</h2><form data-form="card" class="cardform">';
+    h+='<div class="seg">'+["cumulus","supercard","other"].map(function(k){return '<button type="button" class="'+(t===k?"on":"")+'" data-cft="'+k+'">'+(k==="other"?"Andere":CARDT[k].name)+'</button>';}).join("")+'</div>';
+    if(t==="other")h+='<label class="fl">Name<input name="nm" value="'+esc(m.name||"")+'" placeholder="z. B. Manor, IKEA Family"></label>';
+    h+='<label class="fl">Kartennummer<input name="num" value="'+esc(m.number||"")+'" inputmode="numeric" autocomplete="off" placeholder="Nummer unter dem Strichcode"></label>';
+    if(m.number||m.numPreview)h+='<div class="bcwrap">'+barcode(m.numPreview||m.number)+'</div>';
+    h+='<div class="fl">Foto der Karte (optional)</div>'+(ph?'<div class="cfph"><img src="'+ph+'" alt=""><button type="button" class="pill" data-a="cfphdel">Foto entfernen</button></div>':'<button type="button" class="btn" data-a="cfphoto">📷 Karte fotografieren</button>');
+    h+='<p class="muted small">Tipp: Die Nummer reicht – die App zeigt daraus den Strichcode für die Kasse an.</p>';
+    h+='<div class="mrow"><button type="submit" class="btn primary">Speichern</button></div></form>';
+    return h;
+  }
+  function renderCardShow(c){
+    var h='<div class="wshow">'+cardFace(c,true);
+    if(c.number)h+='<div class="bcwrap big">'+barcode(c.number)+'</div>';
+    var im=wImg(c);if(im)h+='<img class="wsimg" src="'+im+'" alt="">';
+    if(!c.number&&!im)h+='<p class="muted">Noch keine Nummer oder kein Foto.</p>';
+    h+='<p class="muted small" style="text-align:center">An der Kasse den Strichcode an den Scanner halten. Bildschirm hell stellen hilft.</p>';
+    h+='<div class="mrow"><button class="btn" data-wedit="'+c.id+'">Bearbeiten</button><button class="btn ghost danger" data-wdel="'+c.id+'">Löschen</button></div></div>';
+    return h;
+  }
+  function renderVoucherForm(m){
+    var h='<h2>Gutschein ablegen</h2><form data-form="voucher" class="cardform">'+(m.img?'<img class="vfimg" src="'+m.img+'" alt="">':'');
+    h+='<label class="fl">Titel<input name="ti" value="'+esc(m.title||"")+'" placeholder="z. B. 20% auf Fleisch"></label>';
+    h+='<div class="fl">Laden</div><div class="chips">'+["Migros","Coop","Denner","Lidl","Aldi","Andere"].map(function(s){return '<button type="button" class="pill'+(m.store===s?" primary":"")+'" data-vst="'+s+'">'+s+'</button>';}).join("")+'</div>';
+    h+='<label class="fl">Gültig bis (optional)<input type="date" name="ex" value="'+esc(m.exp||"")+'"></label>';
+    h+='<div class="mrow"><button type="submit" class="btn primary">Speichern</button></div></form>';
+    return h;
+  }
+  function renderVoucherShow(v){
+    var im=wImg(v),h='<div class="wshow"><h2>'+esc(v.title||"Gutschein")+'</h2><div class="muted">'+esc([v.store,expLabel(v.exp)].filter(Boolean).join(" · "))+'</div>';
+    if(im)h+='<img class="wsimg" src="'+im+'" alt="">';
+    h+='<div class="mrow"><button class="btn primary" data-vused="'+v.id+'">✓ Eingelöst</button><button class="btn" data-vedit="'+v.id+'">Bearbeiten</button><button class="btn ghost danger" data-vdel="'+v.id+'">Löschen</button></div></div>';
     return h;
   }
   var JUICE_SAMPLES=[
@@ -1794,6 +1912,11 @@ window.startApp=function(backend){
       h+='<h2>Vorlage anwenden</h2><div class="muted">Welches Menü soll in KW '+isoWeek(monday(ui.offset))[1]+'?</div><div class="picklist">'+tplsSorted().map(function(t){return '<button class="pick" data-apply="'+t.id+'">'+esc(t.name)+'</button>';}).join("")+'</div><div class="row"><button class="btn" data-a="close">Abbrechen</button></div>';
     } else if(m.type==="pw"){
       h+='<h2>Passwort festlegen</h2><p class="muted">Damit kannst du dich auf jedem Gerät mit E-Mail und Passwort anmelden – ohne Code per Mail.</p><form data-form="pw"><input type="email" name="u" autocomplete="username" value="'+esc(backend.email)+'" style="display:none"><div class="field"><label>Neues Passwort (mind. 8 Zeichen)</label><input type="password" name="p1" minlength="8" required autocomplete="new-password" autofocus></div><div class="field"><label>Nochmals eingeben</label><input type="password" name="p2" minlength="8" required autocomplete="new-password"></div>'+(m.err?'<p class="note">'+esc(m.err)+'</p>':'')+'<div class="row"><button type="button" class="btn" data-a="close">Abbrechen</button><button class="btn primary">Speichern</button></div></form>';
+    } else if(m.type==="wallet"){h+=renderWallet();
+    } else if(m.type==="cardform"){h+=renderCardForm(m);
+    } else if(m.type==="cardshow"){var wc=D.wallet[m.id];if(!wc){ui.modal=null;return "";}h+=renderCardShow(wc);
+    } else if(m.type==="voucherform"){h+=renderVoucherForm(m);
+    } else if(m.type==="vouchershow"){var wv=D.wallet[m.id];if(!wv){ui.modal=null;return "";}h+=renderVoucherShow(wv);
     } else if(m.type==="confirm"){
       h+='<h2>'+esc(m.title)+'</h2><p class="muted">'+esc(m.text)+'</p><div class="row"><button class="btn" data-a="close">Abbrechen</button><button class="btn primary" data-a="confirm">'+esc(m.ok||"OK")+'</button></div>';
     }
@@ -1823,6 +1946,10 @@ window.startApp=function(backend){
   }
   var actions={
     logout:function(){backend.logout();},
+    wallet:function(){open({type:"wallet"});},
+    cfphoto:function(){var m=ui.modal;cfKeep();pickPhoto(function(src){if(ui.modal===m){m.img=src;render();}},1100);},
+    cfphdel:function(){cfKeep();ui.modal.img=null;render();},
+    vphoto:function(){pickPhoto(function(src){open({type:"voucherform",img:src,store:"",title:"",exp:""});},1400);},
     inspo:function(){if(ui.tab==="home")ui.offset=0;open({type:"inspo"});},
     inspore:function(){var wk=weekKey(ui.offset),st=inspoState(wk);weekPatch(wk,{inspo:{seed:(st.seed||0)+1,swap:{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0}}});render();},
     inspoall:function(){var P=inspoPlan(ui.offset),w=week(P.wk),n=0;P.days.forEach(function(x,d){if(!label(slotOf(w.days,d,P.meal))){adoptIdea(ui.offset,d,P.meal,x);n++;}});toast(n+" Gerichte eingeplant ✓");render();},
@@ -1861,7 +1988,7 @@ window.startApp=function(backend){
     clearextra:function(){var key=weekKey(ui.offset),w=week(key),chk=w.checked||{},keep=[],pc={};(w.extra||[]).forEach(function(e){var k="x:"+e.toLowerCase();if(chk[k])pc[k]=null;else keep.push(e);});weekPatch(key,{extra:keep,checked:pc});},
     prev:function(){ui.offset--;render();},next:function(){ui.offset++;render();},
     close:function(){ui.modal=null;render();},
-    confirm:function(){var r=ui.modal.run;ui.modal=null;r();render();},
+    confirm:function(){var r=ui.modal.run;ui.modal=null;r();if(ui.after){ui.modal=ui.after;ui.after=null;}render();},
     applytpl:function(){open({type:"applytpl"});},
     newsugg:function(){open({type:"newsugg",day:null,meal:"abend",q:""});},
     fill:function(){
@@ -1938,6 +2065,16 @@ window.startApp=function(backend){
     if((el=t.closest("[data-slot]"))){var p=el.dataset.slot.split("|"),sv0=slotOf(week(weekKey(ui.offset)).days,+p[0],p[1]);if(label(sv0))open({type:"day",day:+p[0]});else open({type:"pick",day:+p[0],meal:p[1],q:""});return;}
     if((el=t.closest("[data-theme]"))){if(window.WMTHEME){WMTHEME.set(el.dataset.theme);render();}return;}
     if((el=t.closest("[data-lang]"))){if(window.WMI18N){var wasDe=WMI18N.lang==="de";WMI18N.set(el.dataset.lang);render();}return;}
+    if((el=t.closest("[data-wshow]"))){open({type:"cardshow",id:el.dataset.wshow});return;}
+    if((el=t.closest("[data-wadd]"))){open({type:"cardform",ctype:el.dataset.wadd});return;}
+    if((el=t.closest("[data-cft]"))){cfKeep();ui.modal.ctype=el.dataset.cft;render();return;}
+    if((el=t.closest("[data-wedit]"))){var ce=D.wallet[el.dataset.wedit];open({type:"cardform",id:ce.id,ctype:ce.type,name:ce.name||"",number:ce.number||"",img:wImg(ce)});return;}
+    if((el=t.closest("[data-wdel]"))){var cd=D.wallet[el.dataset.wdel];open({type:"confirm",title:"Karte löschen?",text:"Die Karte wird für euch beide entfernt.",ok:"Löschen",run:function(){write("wallet/"+cd.id,function(r){return r.delete();});ui.after={type:"wallet"};}});return;}
+    if((el=t.closest("[data-vshow]"))){open({type:"vouchershow",id:el.dataset.vshow});return;}
+    if((el=t.closest("[data-vst]"))){vfKeep();ui.modal.store=ui.modal.store===el.dataset.vst?"":el.dataset.vst;render();return;}
+    if((el=t.closest("[data-vedit]"))){var ve=D.wallet[el.dataset.vedit];open({type:"voucherform",id:ve.id,img:wImg(ve),title:ve.title||"",store:ve.store||"",exp:ve.exp||""});return;}
+    if((el=t.closest("[data-vused]"))){var vu=D.wallet[el.dataset.vused];write("wallet/"+vu.id,function(r){return r.delete();});toast("Gutschein eingelöst ✓");open({type:"wallet"});return;}
+    if((el=t.closest("[data-vdel]"))){var vd=D.wallet[el.dataset.vdel];open({type:"confirm",title:"Gutschein löschen?",text:"Der Gutschein wird für euch beide entfernt.",ok:"Löschen",run:function(){write("wallet/"+vd.id,function(r){return r.delete();});ui.after={type:"wallet"};}});return;}
     if((el=t.closest("[data-iwk]"))){ui.offset+=+el.dataset.iwk;render();return;}
     if((el=t.closest("[data-iadd]"))){var P1=inspoPlan(ui.offset),d1=+el.dataset.iadd;adoptIdea(ui.offset,d1,P1.meal,P1.days[d1]);toast(DAYS[d1]+": eingeplant ✓");render();return;}
     if((el=t.closest("[data-iswap]"))){var wk3=weekKey(ui.offset),st3=inspoState(wk3),d3=el.dataset.iswap,ps={inspo:{swap:{}}};ps.inspo.swap[d3]=((st3.swap||{})[d3]||0)+1;weekPatch(wk3,ps);render();return;}
@@ -1992,7 +2129,7 @@ window.startApp=function(backend){
     var k=e.target.dataset&&e.target.dataset.chk;if(k===undefined)return;
     var patch={checked:{}};patch.checked[k]=e.target.checked?true:null;weekPatch(weekKey(ui.offset),patch);
   });
-  document.addEventListener("input",function(e){if(e.target.hasAttribute&&e.target.hasAttribute("data-rq")){ui.rq=e.target.value;render();var ri=document.querySelector("[data-rq]");if(ri){ri.focus();try{ri.setSelectionRange(ri.value.length,ri.value.length);}catch(x){}}return;}if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
+  document.addEventListener("input",function(e){if(e.target.name==="num"&&e.target.closest('form[data-form="card"]')){var bw=document.querySelector(".cardform .bcwrap"),v=e.target.value.replace(/\s+/g,"");if(!bw&&v){bw=document.createElement("div");bw.className="bcwrap";e.target.closest("label").after(bw);}if(bw)bw.innerHTML=v?barcode(v):"";return;}if(e.target.hasAttribute&&e.target.hasAttribute("data-rq")){ui.rq=e.target.value;render();var ri=document.querySelector("[data-rq]");if(ri){ri.focus();try{ri.setSelectionRange(ri.value.length,ri.value.length);}catch(x){}}return;}if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ui.modal){ui.modal=null;render();}});
   document.addEventListener("submit",function(e){
     e.preventDefault();var f=e.target,kind=f.dataset.form;
@@ -2023,6 +2160,11 @@ window.startApp=function(backend){
       if(p1!==p2){ui.modal.err="Die beiden Passwörter sind nicht gleich.";render();return;}
       var btn=f.querySelector("button.primary");btn.disabled=true;btn.textContent="Speichere …";
       backend.setPassword(p1).then(function(){ui.modal=null;render();toast("Passwort gespeichert ✓");},function(err){ui.modal.err="Das hat nicht geklappt: "+((err&&err.message)||"");render();});
+    } else if(kind==="card"){var cm=ui.modal,num=(f.elements.num.value||"").replace(/\s+/g,""),nm=f.elements.nm?f.elements.nm.value.trim():"";if(!num&&!cm.img){toast("Bitte Nummer eingeben oder ein Foto machen.");return;}
+      var cid=cm.id||db.collection("wallet").doc().id,cdata={kind:"card",type:cm.ctype||"cumulus",name:nm||null,number:num||null,img:cm.img||null,by:me,at:Date.now()};
+      D.wallet[cid]=Object.assign({id:cid},cdata);write("wallet/"+cid,function(r){return r.set(cdata);});toast("Karte gespeichert ✓");open({type:"cardshow",id:cid});
+    } else if(kind==="voucher"){var vm=ui.modal,vid=vm.id||db.collection("wallet").doc().id,vdata={kind:"voucher",title:f.elements.ti.value.trim()||null,store:vm.store||null,exp:f.elements.ex.value||null,img:vm.img||null,by:me,at:Date.now()};
+      D.wallet[vid]=Object.assign({id:vid},vdata);write("wallet/"+vid,function(r){return r.set(vdata);});toast("Gutschein gespeichert ✓");open({type:"wallet"});
     } else if(kind==="extra"){var x=f.elements.x.value.trim();if(!x)return;f.elements.x.value="";ui.q="";var xl=x.toLowerCase(),sug=CATITEMS.filter(function(it){return it.name.toLowerCase()===xl||trn(it.name)===xl;});if(!sug.length)sug=CATITEMS.filter(function(it){return catPre(it,xl);});addItem(sug.length===1?sug[0].name:x);render();}
   });
 
@@ -2064,7 +2206,7 @@ window.startApp=function(backend){
       me=id||"anon";
       if(user&&user.can){user.can("data.write").then(function(ok){if(ok===false){readOnly=true;render();}},function(){});}
       slowTimer=setTimeout(function(){if(conn!=="live"){conn="slow";render();}},10000);
-      sub("recipes","recipes");sub("templates","templates");sub("weeks","weeks");sub("suggestions","sugg");sub("images","images");sub("shophistory","hist");
+      sub("recipes","recipes");sub("templates","templates");sub("weeks","weeks");sub("suggestions","sugg");sub("images","images");sub("shophistory","hist");sub("wallet","wallet");
     });
   },function(){conn="nodb";render();});
 };

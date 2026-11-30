@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-1031">
+<meta name="app-version" content="20261130-1042">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -757,6 +757,14 @@ html.dark .tile.cat.need,html.dark .modal .tile.cat.need{box-shadow:inset 0 0 0 
 .needsec .tiles{margin-bottom:4px}
 .morebtn{width:100%;margin-top:8px}
 html.dark .needsec{background:#221d14;border-color:#4a3a22}
+
+/* Saison */
+.sbadge{position:absolute;top:7px;left:7px;font-size:10.5px;font-weight:700;letter-spacing:.02em;background:#16a34a;color:#fff;padding:2px 7px;border-radius:999px;line-height:1.3}
+.tile.cat.seas{box-shadow:inset 0 0 0 1.5px #86d0a3}
+.modal .tile.cat.seas{background:#f2fbf5;box-shadow:inset 0 0 0 1.5px #86d0a3}
+.tile.cat.seas.onlist,.modal .tile.cat.seas.onlist{background:#e3f5ea;box-shadow:inset 0 0 0 2.5px #34a36c}
+html.dark .modal .tile.cat.seas{background:#1c2a22;box-shadow:inset 0 0 0 1.5px #2f6e4b}
+html.dark .sbadge{background:#22a05a}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
@@ -871,7 +879,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Saison":["Temporada","In season"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -1340,6 +1348,11 @@ window.startApp=function(backend){
     [/shampoo|spülung|haar/,"💇","🧴"],[/sonnen|after-sun/,"☀️","🧴"],[/gesicht/,"🙂","🧴"],[/lippen/,"👄","🧴"],[/deo/,"🌬️","🧴"],[/rasier/,"🪒","🧴"],[/body/,"✨","🧴"],[/küche|haushalt/,"🍳","🧻"],[/taschent/,"🤧","🧻"],[/servietten/,"🍽️","🧻"],[/watte/,"☁️","🧻"],
     [/katze/,"","🐈"],[/vitamin d/,"☀️","💊"],[/magnesium/,"⚡","💊"]
   ];
+  // Schweizer Saisonkalender (Monate 1–12)
+  var SEASON={"äpfel":[8,4],"grüne äpfel":[8,4],"birnen":[8,2],"erdbeeren":[5,9],"heidelbeeren":[7,9],"himbeeren":[6,10],"brombeeren":[7,9],"johannisbeeren":[6,8],"kirschen":[6,7],"pfirsiche":[7,9],"nektarinen":[7,9],"aprikosen":[7,8],"zwetschgen":[7,10],"pflaumen":[7,9],"trauben":[9,10],"weisse trauben":[9,10],"quitten":[9,11],"wassermelone":[7,8],"honigmelone":[7,8],"orangen":[11,4],"blutorangen":[1,3],"mandarinen":[11,2],"clementinen":[11,1],"kaki":[10,12],"kiwi":[11,3],"granatapfel":[10,1],
+    "lauch":[8,3],"rosenkohl":[10,2],"federkohl":[11,2],"wirz":[9,3],"weisskohl":[7,3],"rotkohl":[8,3],"chinakohl":[8,2],"kürbis":[8,12],"butternut":[9,2],"randen":[8,4],"pastinaken":[10,3],"knollensellerie":[9,4],"nüsslisalat":[10,3],"cicorino":[10,2],"endivie":[9,12],"fenchel":[6,11],"süsskartoffeln":[9,12],"rettich":[5,11],"radieschen":[4,10],"spinat":[[3,5],[9,11]],"mangold":[6,10],"broccoli":[6,10],"blumenkohl":[6,10],"romanesco":[7,10],"kohlrabi":[5,10],"stangensellerie":[6,10],"aubergine":[6,9],"zucchetti":[6,9],"peperoni rot":[7,9],"peperoni gelb":[7,9],"peperoni grün":[7,9],"tomaten":[6,9],"cherrytomaten":[6,9],"rispentomaten":[6,9],"fleischtomaten":[6,9],"gurke":[5,9],"mais":[8,9],"maiskolben":[8,9],"erbsen":[6,7],"zuckerschoten":[6,7],"grüne bohnen":[7,9],"spargel grün":[4,6],"spargel weiss":[4,6],"rucola":[4,10],"blattsalat":[5,10],"kopfsalat":[5,10],"eisbergsalat":[5,10],"lattich":[5,10],"frühlingszwiebeln":[4,10],"steinpilze":[8,10],"eierschwämmli":[7,9],"basilikum":[6,9],"schnittlauch":[4,10],"petersilie":[4,11],"dill":[5,9],"minze":[5,9],"koriander":[6,9],"salbei":[5,10],"thymian":[5,10],"rosmarin":[5,10],"artischocken":[5,6]};
+  function inRange(m,r){return r[0]<=r[1]?(m>=r[0]&&m<=r[1]):(m>=r[0]||m<=r[1]);}
+  function inSeason(name){var r=SEASON[String(name).toLowerCase()];if(!r)return false;var m=new Date().getMonth()+1;return Array.isArray(r[0])?r.some(function(x){return inRange(m,x);}):inRange(m,r);}
   function subOf(name,icon){var n=String(name).toLowerCase();for(var i=0;i<SUBRULES.length;i++){var r=SUBRULES[i];if((!r[2]||r[2].indexOf(icon)>=0)&&r[0].test(n))return r[1];}return "";}
   function withSub(name,icon){var fx=MAINFIX[String(name).toLowerCase().trim()];if(fx)icon=fx;var sb=subOf(name,icon);return sb?icon+'<i class="isub">'+sb+'</i>':icon;}
   var CATITEMS=[];Object.keys(CATALOG).forEach(function(c){CATALOG[c].forEach(function(x){var i=x.indexOf(" ");CATITEMS.push({cat:c,icon:withSub(x.slice(i+1),x.slice(0,i)),name:x.slice(i+1)});});});
@@ -1354,7 +1367,8 @@ window.startApp=function(backend){
     if(hit){if(hit.on){var pc={checked:{},by:{}};pc.checked[hit.k]=null;if(hit.idx!=null)pc.by[hit.k]=bb;weekPatch(key,pc);}else toast("«"+hit.name+"» steht schon auf der Liste.");}
     else{var pb={extra:ex.concat([x]),by:{}};pb.by["x:"+lx]=bb;if(note){pb.note={};pb.note["x:"+lx]=note;}weekPatch(key,pb);}
   }
-  function catTile(it,onList){return '<button class="tile cat'+(onList?" onlist":"")+'" data-addcat="'+esc(it.name)+'"><span class="te">'+it.icon+'</span><span class="tn">'+esc(it.name)+'</span></button>';}
+  function catTile(it,onList){var se=inSeason(it.name);return '<button class="tile cat'+(onList?" onlist":"")+(se?" seas":"")+'" data-addcat="'+esc(it.name)+'">'+(se?'<span class="sbadge">Saison</span>':'')+'<span class="te">'+it.icon+'</span><span class="tn">'+esc(it.name)+'</span></button>';}
+  function catSorted(sel){var L=CATITEMS.filter(function(it){return it.cat===sel;});if(sel!=="gemuese")return L;return L.filter(function(it){return inSeason(it.name);}).concat(L.filter(function(it){return !inSeason(it.name);}));}
   function histItems(){var h=(D.hist.main&&D.hist.main.items)||{};return Object.keys(h).map(function(k){var v=h[k];return v&&v.n?{k:k,name:String(v.n),t:+v.t||0}:null;}).filter(Boolean).sort(function(a,b){return b.t-a.t;});}
   function recordBought(name){
     var k=String(name).toLowerCase().trim().replace(/[^a-z0-9äöüàéèç]+/g,"-").slice(0,60);if(!k)return;
@@ -1383,14 +1397,13 @@ window.startApp=function(backend){
       return h+'<div class="tiles">'+m.map(function(it){return catTile(it,onl[it.name.toLowerCase()]);}).join("")+(exact?'':'<button class="tile cat own" data-addcat="'+esc(ui.q.trim())+'"><span class="te">'+classify(ui.q).icon+'</span><span class="tn">«'+esc(ui.q.trim())+'»</span></button>')+'</div>';
     }
     var need=needItems(key),ndis=dismissedCount(key);
-    if(need.length||ndis){
-      h+='<div class="needsec"><div class="needsec-h"><h3 class="gh" style="margin:0">🍳 Für eure Gerichte'+(need.length?' <span class="cnt">'+need.length+'</span>':'')+'</h3></div>';
+    if(need.length){
+      h+='<div class="needsec"><div class="needsec-h"><h3 class="gh" style="margin:0 0 10px">🍳 Für eure Gerichte <span class="cnt">'+need.length+'</span></h3></div>';
       if(need.length){
         var shown=need.sort(function(a,b){return a.name.localeCompare(b.name,"de");}),lim=ui.needMore?shown.length:6;
-        h+='<p class="muted small" style="margin:2px 0 8px">Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.</p><div class="chips" style="margin-bottom:10px"><button class="pill primary" data-a="needall">✓ Alle übernehmen</button><button class="pill" data-a="needdismissall">✕ Alles ablehnen</button></div><div class="tiles">'+shown.slice(0,lim).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(canon(it.name))+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
+        h+='<div class="chips" style="margin-bottom:10px"><button class="pill primary" data-a="needall">✓ Alle übernehmen</button><button class="pill" data-a="needdismissall">✕ Alles ablehnen</button></div><div class="tiles">'+shown.slice(0,lim).map(function(it){var cl=classify(it.name);return '<div class="needwrap"><button class="tile cat need" data-need="'+esc(it.name)+'" data-dishes="'+esc(it.dishes.join(", "))+'"><span class="te">'+cl.icon+'</span><span class="tn">'+esc(it.name)+'</span><span class="tsub">'+esc(it.dishes.join(", "))+'</span></button><button class="needx" data-dismiss="'+esc(canon(it.name))+'" aria-label="Haben wir schon">✕</button></div>';}).join("")+'</div>';
         if(shown.length>6)h+='<button class="pill morebtn" data-a="needmore">'+(ui.needMore?'Weniger zeigen':'Alle '+shown.length+' zeigen')+'</button>';
       }
-      if(ndis)h+='<div class="chips" style="margin-top:8px"><button class="pill" data-a="undismiss">'+ndis+' ausgeblendet – wieder zeigen</button></div>';
       h+='</div>';
     }
     var seen={},recent=[];
@@ -1399,7 +1412,7 @@ window.startApp=function(backend){
     if(recent.length)h+='<h3 class="gh">Zuletzt gekauft</h3><div class="chiprow">'+recent.slice(0,16).map(function(r){return '<button class="rchip" data-readd="'+esc(r.name)+'"'+(r.tk?' data-tk="'+esc(r.tk)+'"':'')+'>'+r.icon+' '+esc(r.name)+'</button>';}).join("")+'</div>';
     var sel=ui.catSel||"gemuese";
     h+='<h3 class="gh">Alle Produkte</h3><div class="chips catchips">'+CATORDER.filter(function(c){return CATALOG[c];}).map(function(c){return '<button class="pill'+(c===sel?" primary":"")+'" data-catsel="'+c+'">'+esc(CATNAME[c])+'</button>';}).join("")+'</div>';
-    h+='<div class="tiles">'+CATITEMS.filter(function(it){return it.cat===sel;}).map(function(it){return catTile(it,onl[it.name.toLowerCase()]);}).join("")+'</div>';
+    h+='<div class="tiles">'+catSorted(sel).map(function(it){return catTile(it,onl[it.name.toLowerCase()]);}).join("")+'</div>';
     return h;
   }
   function shopNeedPanel(){
@@ -1597,7 +1610,7 @@ window.startApp=function(backend){
     }
     var sel=ui.catSel||"gemuese";
     h+='<div class="catalog" id="katalog"><h3 class="gh" style="margin-top:28px">Alle Produkte</h3><div class="chips catchips">'+CATORDER.filter(function(c){return CATALOG[c];}).map(function(c){return '<button class="pill'+(c===sel?" primary":"")+'" data-catsel="'+c+'">'+esc(CATNAME[c])+'</button>';}).join("")+'</div>';
-    h+='<div class="tiles">'+CATITEMS.filter(function(it){return it.cat===sel;}).map(function(it){return catTile(it,onl[it.name.toLowerCase()]);}).join("")+'</div></div>';
+    h+='<div class="tiles">'+catSorted(sel).map(function(it){return catTile(it,onl[it.name.toLowerCase()]);}).join("")+'</div></div>';
     return h;
   }
   function renderTemplates(){

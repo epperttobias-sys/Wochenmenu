@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-1017">
+<meta name="app-version" content="20261130-1022">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -864,7 +864,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -1361,7 +1361,7 @@ window.startApp=function(backend){
     if(need.length)h+='<button class="needban" data-a="shopneed"><span class="nb-e">🍳</span><span class="nb-t"><b>'+need.length+' Zutaten für eure Gerichte</b><small>Antippen, um zu wählen, was ihr braucht</small></span><span class="hc-go">›</span></button>';
     if(!todo.length)h+='<div class="card empty-state"><div style="font-size:40px">🧺</div>'+(all.length?'Alles eingekauft!':'Die Liste ist leer.')+'</div>';
     else{
-      h+='<div class="shop-head"><div><b>'+todo.length+'</b> <span class="muted">Artikel</span></div><div class="chips" style="margin:0">'+(wakeOK?'<button class="pill wakepill'+(wakeLock&&ui.wake!==false?" on":"")+(ui.wake===false?" off":"")+'" data-a="togglewake" title="Bildschirm bleibt beim Einkaufen an">'+(ui.wake===false?"☾ Bildschirm normal":"☀︎ Bildschirm bleibt an")+'</button>':'')+'<button class="pill" data-a="copyshop">Kopieren</button></div></div>';
+      h+='<div class="shop-head"><div><b>'+todo.length+'</b> <span class="muted">Artikel</span></div><div class="chips" style="margin:0">'+(wakeOK?'<button class="pill wakepill'+(wakeLock&&ui.wake!==false?" on":"")+(ui.wake===false?" off":"")+'" data-a="togglewake" title="Bildschirm bleibt beim Einkaufen an">'+(ui.wake===false?"☾ Bildschirm normal":"☀︎ Bildschirm bleibt an")+'</button>':'')+'<button class="pill sharepill" data-a="copyshop">📤 Teilen</button></div></div>';
       CATORDER.forEach(function(c){var list=todo.filter(function(i){return i.cl.cat===c;});if(!list.length)return;list.sort(function(a,b){return a.name.localeCompare(b.name,"de");});h+='<h3 class="gh">'+esc(CATNAME[c])+'</h3><div class="tiles">'+list.map(tile).join("")+'</div>';});
     }
     return h;
@@ -1552,7 +1552,7 @@ window.startApp=function(backend){
     }
     if(!all.length)h+='<div class="card empty-state"><div style="font-size:40px">🧺</div>Noch nichts auf der Liste. Unten findest du Zutaten für eure Gerichte und alle Produkte.</div>';
     else{
-      h+='<div class="shop-head"><div><b>'+todo.length+'</b> <span class="muted">Artikel zu kaufen</span></div><div class="chips" style="margin:0"><button class="pill" data-a="tocat">Produkte ↓</button><button class="pill" data-a="copyshop">Kopieren</button></div></div>';
+      h+='<div class="shop-head"><div><b>'+todo.length+'</b> <span class="muted">Artikel zu kaufen</span></div><div class="chips" style="margin:0"><button class="pill" data-a="tocat">Produkte ↓</button><button class="pill sharepill" data-a="copyshop">📤 Teilen</button></div></div>';
       if(!todo.length)h+='<div class="card empty-state"><div style="font-size:40px">🎉</div>Alles eingekauft!</div>';
       CATORDER.forEach(function(c){
         var list=todo.filter(function(i){return i.cl.cat===c;});if(!list.length)return;
@@ -1834,11 +1834,16 @@ window.startApp=function(backend){
     newrecipe:function(){open({type:"recipe"});},
     uncheck:function(){var key=weekKey(ui.offset);write("weeks/"+key,function(r){var w=week(key);return r.set({days:w.days||{},extra:w.extra||[],checked:{}});});},
     copyshop:function(){
-      var key=weekKey(ui.offset),w=week(key),chk=w.checked||{};
-      var lines=[];
-      (w.extra||[]).forEach(function(e){if(!chk["x:"+e.toLowerCase()])lines.push("• "+e);});
-      var txt="Einkaufsliste KW "+kwOf(key)+"\n"+lines.join("\n");
-      try{navigator.clipboard.writeText(txt).then(function(){toast("Kopiert!");},function(){toast("Kopieren nicht möglich.");});}catch(e){toast("Kopieren nicht möglich.");}
+      var key=weekKey(ui.offset),L=(window.WMI18N&&WMI18N.lang)||"de",T=function(t){try{return L==="de"?t:WMI18N.tr(t);}catch(e){return t;}};
+      var todo=shopAll(key).filter(function(i){return !i.on;}),by={};
+      todo.forEach(function(i){(by[i.cl.cat]=by[i.cl.cat]||[]).push(i);});
+      var head={de:"🛒 Einkaufsliste KW ",es:"🛒 Lista de la compra · Sem. ",en:"🛒 Shopping list · Week "}[L]||"🛒 Einkaufsliste KW ";
+      var txt=head+kwOf(key);
+      if(!todo.length)txt+="\n"+T("Liste leer");
+      CATORDER.forEach(function(c){if(!by[c])return;txt+="\n\n"+T(CATNAME[c]||c)+":";by[c].forEach(function(i){txt+="\n• "+T(i.name)+(i.sub?" ("+i.sub+")":"");});});
+      var copy=function(){try{navigator.clipboard.writeText(txt).then(function(){toast("Liste kopiert – du kannst sie jetzt einfügen.");},function(){toast("Teilen nicht möglich.");});}catch(e){toast("Teilen nicht möglich.");}};
+      if(navigator.share){navigator.share({title:head.replace("🛒 ","")+kwOf(key),text:txt}).catch(function(err){if(err&&err.name!=="AbortError")copy();});}
+      else copy();
     }
   };
   // ---------- Fenster nach unten ziehen zum Schliessen ----------

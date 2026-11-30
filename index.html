@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-1120">
+<meta name="app-version" content="20261130-1642">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -816,6 +816,24 @@ html.dark .sbadge{background:#22a05a}
 html.dark .walletbtn{background:var(--card)}
 html.dark .vrow{box-shadow:inset 0 0 0 1.5px #474e5a}
 html.dark .fl input{background:var(--card);border-color:#474e5a}
+/* Scan & Gutschein-Fotos */
+.scanbox{position:relative;width:100%;border-radius:12px;overflow:hidden;background:#000;touch-action:none;user-select:none;-webkit-user-select:none}
+.scanbox img{display:block;width:100%;height:auto;pointer-events:none}
+.scanov{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.scanmask{fill:rgba(0,0,0,.5)}
+.scanpoly{fill:none;stroke:#22c55e;stroke-width:4;vector-effect:non-scaling-stroke}
+.scanh{position:absolute;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(34,197,94,.25);border:3px solid #22c55e;box-shadow:0 0 0 2px #fff;touch-action:none;cursor:grab}
+.scanh::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff}
+.vslots{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:4px}
+.vslot{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--bg);box-shadow:inset 0 0 0 1.5px #cdd3db}
+.vslot img{width:100%;height:100%;object-fit:cover;display:block}
+.vs-l{position:absolute;left:6px;top:6px;background:rgba(0,0,0,.55);color:#fff;font-size:11px;font-weight:700;padding:2px 7px;border-radius:999px}
+.vs-a{position:absolute;right:6px;bottom:6px;display:flex;gap:4px}.vs-a .pill{padding:4px 9px;background:#fff}
+.vs-add{width:100%;height:100%;border:2px dashed #b4bcc7;border-radius:12px;background:transparent;font-size:26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer;color:var(--ink2)}
+.vs-add span{font-size:12.5px;font-weight:700}
+.ocrst{font-size:13px;margin-top:6px;color:var(--ink2)}.ocrst.ok{color:#15803d;font-weight:600}.ocrst.run{color:#2563eb}
+.vs-cap{font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-top:12px}
+html.dark .vslot{box-shadow:inset 0 0 0 1.5px #474e5a}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
@@ -930,7 +948,7 @@ window.WMTHEME={get:get,set:function(t){try{localStorage.setItem(k,t);}catch(e){
     "ein. Das brauchst du nur einmal pro Gerät – danach öffnet sich die App direkt.":["· Solo hace falta una vez por dispositivo; después la app se abre directamente.","· You only need this once per device – after that the app opens directly."],
     "Fast geschafft!":["¡Casi listo!","Almost there!"],
     "Darstellung":["Apariencia","Appearance"],"☀︎ Hell":["☀︎ Claro","☀︎ Light"],"☾ Dunkel":["☾ Oscuro","☾ Dark"],"🌓 Auto":["🌓 Auto","🌓 Auto"],
-    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Karten":["Tarjetas", "Cards"],"💳 Karten & Gutscheine":["💳 Tarjetas y vales", "💳 Cards & vouchers"],"Kundenkarten":["Tarjetas de cliente", "Loyalty cards"],"Gutscheine":["Vales", "Vouchers"],"＋ Andere Karte":["＋ Otra tarjeta", "＋ Other card"],"📷 Gutschein fotografieren":["📷 Fotografiar vale", "📷 Photograph voucher"],"Noch keine Gutscheine.":["Aún no hay vales.", "No vouchers yet."],"Karte hinzufügen":["Añadir tarjeta", "Add card"],"Karte bearbeiten":["Editar tarjeta", "Edit card"],"Andere":["Otra", "Other"],"Name":["Nombre", "Name"],"Kartennummer":["Número de tarjeta", "Card number"],"Nummer unter dem Strichcode":["Número bajo el código de barras", "Number below the barcode"],"z. B. Manor, IKEA Family":["p. ej. Manor, IKEA Family", "e.g. Manor, IKEA Family"],"Foto der Karte (optional)":["Foto de la tarjeta (opcional)", "Photo of the card (optional)"],"📷 Karte fotografieren":["📷 Fotografiar tarjeta", "📷 Photograph card"],"Foto entfernen":["Quitar foto", "Remove photo"],"Tipp: Die Nummer reicht – die App zeigt daraus den Strichcode für die Kasse an.":["Consejo: basta con el número – la app genera el código de barras para la caja.", "Tip: the number is enough – the app shows the barcode for the checkout."],"Speichern":["Guardar", "Save"],"An der Kasse den Strichcode an den Scanner halten. Bildschirm hell stellen hilft.":["En la caja, acerca el código al escáner. Ayuda subir el brillo.", "At the checkout, hold the barcode to the scanner. A bright screen helps."],"Bearbeiten":["Editar", "Edit"],"Löschen":["Eliminar", "Delete"],"Noch keine Nummer oder kein Foto.":["Aún sin número ni foto.", "No number or photo yet."],"Gutschein ablegen":["Guardar vale", "Save voucher"],"Titel":["Título", "Title"],"z. B. 20% auf Fleisch":["p. ej. 20% en carne", "e.g. 20% off meat"],"Laden":["Tienda", "Shop"],"Gültig bis (optional)":["Válido hasta (opcional)", "Valid until (optional)"],"✓ Eingelöst":["✓ Canjeado", "✓ Redeemed"],"Gutschein":["Vale", "Voucher"],"Gutschein eingelöst ✓":["Vale canjeado ✓", "Voucher redeemed ✓"],"Gutschein gespeichert ✓":["Vale guardado ✓", "Voucher saved ✓"],"Karte gespeichert ✓":["Tarjeta guardada ✓", "Card saved ✓"],"Karte löschen?":["¿Eliminar tarjeta?", "Delete card?"],"Gutschein löschen?":["¿Eliminar vale?", "Delete voucher?"],"Die Karte wird für euch beide entfernt.":["La tarjeta se elimina para los dos.", "The card is removed for both of you."],"Der Gutschein wird für euch beide entfernt.":["El vale se elimina para los dos.", "The voucher is removed for both of you."],"Bitte Nummer eingeben oder ein Foto machen.":["Introduce el número o haz una foto.", "Please enter the number or take a photo."],"abgelaufen":["caducado", "expired"],"läuft heute ab":["caduca hoy", "expires today"],"noch 1 Tag":["queda 1 día", "1 day left"],"Foto":["Foto", "Photo"],"Saison":["Temporada","In season"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
+    "Zutaten":["Ingredientes","Ingredients"],"Alle":["Todas","All"],"Zuschneiden":["Recortar", "Crop"],"Gutschein erkannt – Ecken bei Bedarf verschieben.":["Vale detectado – mueve las esquinas si hace falta.", "Voucher detected – move the corners if needed."],"Ziehe die vier Ecken an die Ränder.":["Arrastra las cuatro esquinas a los bordes.", "Drag the four corners to the edges."],"Aufhellen (wie ein Scan)":["Aclarar (como un escáner)", "Brighten (like a scan)"],"Ganzes Foto":["Foto entera", "Whole photo"],"✓ Zuschneiden":["✓ Recortar", "✓ Crop"],"Vorderseite":["Anverso", "Front"],"Rückseite":["Reverso", "Back"],"Gültig bis":["Válido hasta", "Valid until"],"🔎 Ablaufdatum wird gesucht …":["🔎 Buscando fecha de caducidad …", "🔎 Looking for the expiry date …"],"📅 Datum erkannt – bitte prüfen":["📅 Fecha detectada – compruébala", "📅 Date detected – please check"],"Kein Datum gefunden – bitte selbst eintragen":["No se encontró fecha – introdúcela", "No date found – please enter it"],"Karten":["Tarjetas", "Cards"],"💳 Karten & Gutscheine":["💳 Tarjetas y vales", "💳 Cards & vouchers"],"Kundenkarten":["Tarjetas de cliente", "Loyalty cards"],"Gutscheine":["Vales", "Vouchers"],"＋ Andere Karte":["＋ Otra tarjeta", "＋ Other card"],"📷 Gutschein fotografieren":["📷 Fotografiar vale", "📷 Photograph voucher"],"Noch keine Gutscheine.":["Aún no hay vales.", "No vouchers yet."],"Karte hinzufügen":["Añadir tarjeta", "Add card"],"Karte bearbeiten":["Editar tarjeta", "Edit card"],"Andere":["Otra", "Other"],"Name":["Nombre", "Name"],"Kartennummer":["Número de tarjeta", "Card number"],"Nummer unter dem Strichcode":["Número bajo el código de barras", "Number below the barcode"],"z. B. Manor, IKEA Family":["p. ej. Manor, IKEA Family", "e.g. Manor, IKEA Family"],"Foto der Karte (optional)":["Foto de la tarjeta (opcional)", "Photo of the card (optional)"],"📷 Karte fotografieren":["📷 Fotografiar tarjeta", "📷 Photograph card"],"Foto entfernen":["Quitar foto", "Remove photo"],"Tipp: Die Nummer reicht – die App zeigt daraus den Strichcode für die Kasse an.":["Consejo: basta con el número – la app genera el código de barras para la caja.", "Tip: the number is enough – the app shows the barcode for the checkout."],"Speichern":["Guardar", "Save"],"An der Kasse den Strichcode an den Scanner halten. Bildschirm hell stellen hilft.":["En la caja, acerca el código al escáner. Ayuda subir el brillo.", "At the checkout, hold the barcode to the scanner. A bright screen helps."],"Bearbeiten":["Editar", "Edit"],"Löschen":["Eliminar", "Delete"],"Noch keine Nummer oder kein Foto.":["Aún sin número ni foto.", "No number or photo yet."],"Gutschein ablegen":["Guardar vale", "Save voucher"],"Titel":["Título", "Title"],"z. B. 20% auf Fleisch":["p. ej. 20% en carne", "e.g. 20% off meat"],"Laden":["Tienda", "Shop"],"Gültig bis (optional)":["Válido hasta (opcional)", "Valid until (optional)"],"✓ Eingelöst":["✓ Canjeado", "✓ Redeemed"],"Gutschein":["Vale", "Voucher"],"Gutschein eingelöst ✓":["Vale canjeado ✓", "Voucher redeemed ✓"],"Gutschein gespeichert ✓":["Vale guardado ✓", "Voucher saved ✓"],"Karte gespeichert ✓":["Tarjeta guardada ✓", "Card saved ✓"],"Karte löschen?":["¿Eliminar tarjeta?", "Delete card?"],"Gutschein löschen?":["¿Eliminar vale?", "Delete voucher?"],"Die Karte wird für euch beide entfernt.":["La tarjeta se elimina para los dos.", "The card is removed for both of you."],"Der Gutschein wird für euch beide entfernt.":["El vale se elimina para los dos.", "The voucher is removed for both of you."],"Bitte Nummer eingeben oder ein Foto machen.":["Introduce el número o haz una foto.", "Please enter the number or take a photo."],"abgelaufen":["caducado", "expired"],"läuft heute ab":["caduca hoy", "expires today"],"noch 1 Tag":["queda 1 día", "1 day left"],"Foto":["Foto", "Photo"],"Saison":["Temporada","In season"],"🍳 Für eure Gerichte":["🍳 Para vuestros platos","🍳 For your dishes"],"Tippe auf das, was ihr kaufen müsst. ✕ = haben wir schon.":["Toca lo que necesitáis comprar. ✕ = ya lo tenemos.","Tap what you need to buy. ✕ = we have it."],"Weniger zeigen":["Mostrar menos","Show less"],"📤 Teilen":["📤 Compartir","📤 Share"],"Liste kopiert – du kannst sie jetzt einfügen.":["Lista copiada – ya puedes pegarla.","List copied – you can paste it now."],"Teilen nicht möglich.":["No se puede compartir.","Sharing not possible."],"Liste leer":["Lista vacía","List empty"],"✨ Familien-Menü":["✨ Menú familiar", "✨ Family menu"],"Familien-Menü":["Menú familiar", "Family menu"],"ausgewogen und kindgerecht":["equilibrado y para niños", "balanced and kid-friendly"],"Für Mittag":["Para mediodía", "For lunch"],"Für Abend":["Para la cena", "For dinner"],"🔄 Neue Woche mischen":["🔄 Mezclar nueva semana", "🔄 Shuffle new week"],"Baby-Tipps zeigen":["Mostrar consejos para bebé", "Show baby tips"],"Für die Kinder":["Para los niños", "For the kids"],"bis 30 Min.":["hasta 30 min", "up to 30 min"],"45–60 Min.":["45–60 min", "45–60 min"],"Fisch":["Pescado", "Fish"],"Geflügel":["Ave", "Poultry"],"Fleisch":["Carne", "Meat"],"Hülsenfrüchte":["Legumbres", "Legumes"],"Vegi":["Vegetariano", "Veggie"],"Familie":["Familia", "Family"],"👶 Baby-Tipps gelten erst, wenn ihr mit Brei startet (meist zwischen dem 5. und 7. Monat, am besten nach Rücksprache mit der Kinderärztin). Immer ohne Salz, Zucker und Honig.":["👶 Los consejos para bebé valen cuando empecéis con papillas (normalmente entre el 5.º y el 7.º mes, mejor tras consultar con la pediatra). Siempre sin sal, azúcar ni miel.", "👶 Baby tips apply once you start with purées (usually between month 5 and 7, ideally after checking with your paediatrician). Always without salt, sugar or honey."],"✓ Alle übernehmen":["✓ Añadir todo","✓ Add all"],"✕ Alles ablehnen":["✕ Rechazar todo","✕ Dismiss all"],"Alle ausgeblendet":["Todo ocultado","All dismissed"],"Rezept oder Zutat suchen …":["Buscar receta o ingrediente …","Search recipe or ingredient …"]
   };
   var MON={Jan:["ene","Jan"],Feb:["feb","Feb"],"März":["mar","Mar"],Apr:["abr","Apr"],Mai:["may","May"],Juni:["jun","Jun"],Juli:["jul","Jul"],Aug:["ago","Aug"],Sept:["sep","Sep"],Okt:["oct","Oct"],Nov:["nov","Nov"],Dez:["dic","Dec"]};
   var DAYL={Montag:0,Dienstag:1,Mittwoch:2,Donnerstag:3,Freitag:4,Samstag:5,Sonntag:6};
@@ -1200,6 +1218,7 @@ window.startApp=function(backend){
     if(ui.modal)h+=renderModal();
     app.innerHTML=h;
     if(window.WMI18N)WMI18N.translate(app);
+    if(ui.modal&&ui.modal.type==="scan")scanDraw();
     updateWake();
     if(keep&&keep.sel){var f=app.querySelector(keep.sel);if(f){f.value=keep.val;f.focus();try{f.setSelectionRange(keep.s,keep.e);}catch(e){}}}
     else{var af=app.querySelector("[autofocus]");if(af&&ui.justOpened&&window.matchMedia&&window.matchMedia("(pointer:fine)").matches){af.focus();}}
@@ -1664,18 +1683,138 @@ window.startApp=function(backend){
     return h;
   }
   function renderVoucherForm(m){
-    var h='<h2>Gutschein ablegen</h2><form data-form="voucher" class="cardform">'+(m.img?'<img class="vfimg" src="'+m.img+'" alt="">':'');
+    var slot=function(n,lab){var im=n===1?m.img:m.img2;return '<div class="vslot">'+(im?'<img src="'+im+'" alt=""><div class="vs-l">'+lab+'</div><div class="vs-a"><button type="button" class="pill" data-vimg="'+n+'">↻</button><button type="button" class="pill" data-vimgdel="'+n+'">✕</button></div>':'<button type="button" class="vs-add" data-vimg="'+n+'">📷<span>'+lab+'</span></button>')+'</div>';};
+    var h='<h2>Gutschein ablegen</h2><form data-form="voucher" class="cardform"><div class="vslots">'+slot(1,"Vorderseite")+slot(2,"Rückseite")+'</div>';
     h+='<label class="fl">Titel<input name="ti" value="'+esc(m.title||"")+'" placeholder="z. B. 20% auf Fleisch"></label>';
     h+='<div class="fl">Laden</div><div class="chips">'+["Migros","Coop","Denner","Lidl","Aldi","Andere"].map(function(s){return '<button type="button" class="pill'+(m.store===s?" primary":"")+'" data-vst="'+s+'">'+s+'</button>';}).join("")+'</div>';
-    h+='<label class="fl">Gültig bis (optional)<input type="date" name="ex" value="'+esc(m.exp||"")+'"></label>';
+    h+='<label class="fl">Gültig bis<input type="date" name="ex" value="'+esc(m.exp||"")+'"></label>';
+    if(m.ocr==="läuft")h+='<div class="ocrst run">🔎 Ablaufdatum wird gesucht …</div>';
+    else if(m.ocr==="ok")h+='<div class="ocrst ok">📅 Datum erkannt – bitte prüfen</div>';
+    else if(m.ocr==="nichts")h+='<div class="ocrst">Kein Datum gefunden – bitte selbst eintragen</div>';
     h+='<div class="mrow"><button type="submit" class="btn primary">Speichern</button></div></form>';
     return h;
   }
   function renderVoucherShow(v){
     var im=wImg(v),h='<div class="wshow"><h2>'+esc(v.title||"Gutschein")+'</h2><div class="muted">'+esc([v.store,expLabel(v.exp)].filter(Boolean).join(" · "))+'</div>';
     if(im)h+='<img class="wsimg" src="'+im+'" alt="">';
+    var im2=v.img2&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(v.img2)?v.img2:null;if(im2)h+='<div class="vs-cap">Rückseite</div><img class="wsimg" src="'+im2+'" alt="">';
     h+='<div class="mrow"><button class="btn primary" data-vused="'+v.id+'">✓ Eingelöst</button><button class="btn" data-vedit="'+v.id+'">Bearbeiten</button><button class="btn ghost danger" data-vdel="'+v.id+'">Löschen</button></div></div>';
     return h;
+  }
+  // ---------- Ablaufdatum aus Text ----------
+  var MON={jan:1,januar:1,feb:2,februar:2,"mär":3,"märz":3,maerz:3,mrz:3,apr:4,april:4,mai:5,jun:6,juni:6,jul:7,juli:7,aug:8,august:8,sep:9,sept:9,september:9,okt:10,oktober:10,nov:11,november:11,dez:12,dezember:12,janvier:1,"février":2,fevrier:2,mars:3,avril:4,juin:6,juillet:7,"août":8,aout:8,septembre:9,octobre:10,novembre:11,"décembre":12,decembre:12};
+  function findExpiry(text,now){
+    now=now||new Date();
+    var t=String(text||"").replace(/\r/g," ").replace(/[|]/g,"1").replace(/(\d)[oO](?=[\d.\/])/g,"$10").replace(/([\s.\/])[oO](?=\d)/g,"$10").replace(/(\d)\s*[,·]\s*(?=\d)/g,"$1.");
+    var low=t.toLowerCase(),cands=[],cy=now.getFullYear();
+    function push(d,m,y,idx,len,hasYear){
+      d=+d;m=+m;if(!(m>=1&&m<=12&&d>=1&&d<=31))return;
+      if(y==null||y===""){y=cy;}else{y=+y;if(y<100)y+=2000;}
+      if(y<cy-1||y>cy+4)return;
+      var dt=new Date(y,m-1,d);if(dt.getMonth()!==m-1)return;
+      if(!hasYear&&dt<new Date(now.getFullYear(),now.getMonth(),now.getDate()))dt=new Date(y+1,m-1,d);
+      var before=low.slice(Math.max(0,idx-40),idx),after=low.slice(idx+len,idx+len+6),score=0;
+      if(/(bis|gültig|gultig|giltig|einlösbar|einlosbar|valable|valid|ablauf|verfall|jusqu|until|expires|spätestens|spatestens)[^\d]{0,30}$/.test(before))score+=6;
+      if(/(vom|ab|von|dès|des|du)\s*$/.test(before))score-=4;
+      if(/^\s*(bis|–|-)\s/.test(after))score-=3;
+      if(hasYear)score+=1;
+      var today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+      if(dt>=today)score+=2;else score-=3;
+      cands.push({dt:dt,score:score});
+    }
+    var r1=/(\d{1,2})\s?[.\/-]\s?(\d{1,2})\s?[.\/-]\s?(\d{4}|\d{2})(?!\d)/g,m;
+    while((m=r1.exec(t)))push(m[1],m[2],m[3],m.index,m[0].length,true);
+    var r2=/(\d{1,2})\s?\.?\s?(januar|jan|februar|feb|märz|maerz|mär|mrz|april|apr|mai|juni|jun|juli|jul|august|aug|september|sept|sep|oktober|okt|november|nov|dezember|dez|janvier|février|fevrier|mars|avril|juin|juillet|août|aout|septembre|octobre|novembre|décembre|decembre)\.?\s?(\d{4})?/gi;
+    while((m=r2.exec(t)))push(m[1],MON[m[2].toLowerCase()],m[3],m.index,m[0].length,!!m[3]);
+    var r3=/(?:^|[^\d.])(\d{1,2})\.\s?(\d{1,2})\.(?!\s?\d)/g;
+    while((m=r3.exec(t)))push(m[1],m[2],null,m.index+m[0].indexOf(m[1]),m[0].length,false);
+    if(!cands.length)return null;
+    cands.sort(function(a,b){return b.score-a.score||b.dt-a.dt;});
+    var best=cands[0];if(best.score<0)return null;
+    var d=best.dt;return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
+  }
+  // ---------- Scan: Rand erkennen, entzerren, aufhellen ----------
+  function loadImg(src,cb){var im=new Image();im.onload=function(){cb(im);};im.onerror=function(){cb(null);};im.src=src;}
+  function detectQuad(im){
+    var W=im.naturalWidth,H=im.naturalHeight,s=Math.min(1,220/Math.max(W,H)),w=Math.max(8,Math.round(W*s)),h=Math.max(8,Math.round(H*s));
+    var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.drawImage(im,0,0,w,h);
+    var d=x.getImageData(0,0,w,h).data,n=w*h,R=new Float32Array(n),G=new Float32Array(n),B=new Float32Array(n);
+    for(var i=0;i<n;i++){R[i]=d[i*4];G[i]=d[i*4+1];B[i]=d[i*4+2];}
+    // leicht weichzeichnen
+    function blur(A){var o=new Float32Array(n);for(var y=0;y<h;y++)for(var xx=0;xx<w;xx++){var sm=0,k=0;for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){var yy=y+dy,x2=xx+dx;if(yy>=0&&yy<h&&x2>=0&&x2<w){sm+=A[yy*w+x2];k++;}}o[y*w+xx]=sm/k;}return o;}
+    R=blur(R);G=blur(G);B=blur(B);
+    // Papier = helle, wenig bunte Fläche (Otsu-Schwelle auf Helligkeit)
+    var L=new Float32Array(n),hist=new Uint32Array(256);
+    for(var i1=0;i1<n;i1++){var mx=Math.max(R[i1],G[i1],B[i1]),mn=Math.min(R[i1],G[i1],B[i1]);L[i1]=(R[i1]*.299+G[i1]*.587+B[i1]*.114);hist[Math.min(255,L[i1]|0)]++;}
+    var sum=0;for(var t=0;t<256;t++)sum+=t*hist[t];var sB=0,wB=0,mxv=0,th=128;
+    for(var t2=0;t2<256;t2++){wB+=hist[t2];if(!wB)continue;var wF=n-wB;if(!wF)break;sB+=t2*hist[t2];var mB=sB/wB,mF=(sum-sB)/wF,bv=wB*wF*(mB-mF)*(mB-mF);if(bv>mxv){mxv=bv;th=t2;}}
+    var fg=new Uint8Array(n);for(var i4=0;i4<n;i4++){var mx2=Math.max(R[i4],G[i4],B[i4]),mn2=Math.min(R[i4],G[i4],B[i4]);fg[i4]=(L[i4]>th&&(mx2-mn2)<90)?1:0;}
+    // Lücken (Schrift, Bilder) schliessen: Dilatation 2x
+    for(var it=0;it<2;it++){var f2=new Uint8Array(n);for(var y5=0;y5<h;y5++)for(var x5=0;x5<w;x5++){var pp=y5*w+x5;if(fg[pp]){f2[pp]=1;continue;}if((x5>0&&fg[pp-1])||(x5<w-1&&fg[pp+1])||(y5>0&&fg[pp-w])||(y5<h-1&&fg[pp+w]))f2[pp]=1;}fg=f2;}
+    var bg=new Uint8Array(n);for(var i5=0;i5<n;i5++)bg[i5]=fg[i5]?0:1;
+    var q=new Int32Array(n),qh=0,qt=0;
+    var lab=new Int32Array(n),best=-1,bestN=0,cur=0;
+    for(var i2=0;i2<n;i2++){if(bg[i2]||lab[i2])continue;cur++;qh=0;qt=0;q[qt++]=i2;lab[i2]=cur;var cnt=0;
+      while(qh<qt){var p2=q[qh++];cnt++;var x3=p2%w,y3=(p2-x3)/w;var nb2=[x3>0?p2-1:-1,x3<w-1?p2+1:-1,y3>0?p2-w:-1,y3<h-1?p2+w:-1];for(var k2=0;k2<4;k2++){var r2=nb2[k2];if(r2>=0&&!bg[r2]&&!lab[r2]){lab[r2]=cur;q[qt++]=r2;}}}
+      if(cnt>bestN){bestN=cnt;best=cur;}}
+    var def=[[W*.06,H*.06],[W*.94,H*.06],[W*.94,H*.94],[W*.06,H*.94]];
+    if(best<0||bestN<n*.08||bestN>n*.97)return {q:def,auto:false};
+    var tl=[0,0,1e9],tr=[0,0,-1e9],br=[0,0,-1e9],bl=[0,0,1e9];
+    for(var i3=0;i3<n;i3++){if(lab[i3]!==best)continue;var x4=i3%w,y4=(i3-x4)/w,sp=x4+y4,df=x4-y4;
+      if(sp<tl[2])tl=[x4,y4,sp];if(sp>br[2])br=[x4,y4,sp];if(df>tr[2])tr=[x4,y4,df];if(df<bl[2])bl=[x4,y4,df];}
+    var f=1/s,qq=[[tl[0],tl[1]],[tr[0]+1,tr[1]],[br[0]+1,br[1]+1],[bl[0],bl[1]+1]],cx=(qq[0][0]+qq[1][0]+qq[2][0]+qq[3][0])/4,cy=(qq[0][1]+qq[1][1]+qq[2][1]+qq[3][1])/4;
+    qq=qq.map(function(p){var dx=cx-p[0],dy=cy-p[1],l=Math.hypot(dx,dy)||1;return [(p[0]+dx/l*2.2)*f,(p[1]+dy/l*2.2)*f];});return {q:qq,auto:true};
+  }
+  function warpQuad(im,Q,enh,maxOut){
+    var W=im.naturalWidth,H=im.naturalHeight,c=document.createElement("canvas");c.width=W;c.height=H;var x=c.getContext("2d");x.drawImage(im,0,0);
+    var src=x.getImageData(0,0,W,H).data;
+    function dist(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1]);}
+    var ow=Math.max(dist(Q[0],Q[1]),dist(Q[3],Q[2])),oh=Math.max(dist(Q[0],Q[3]),dist(Q[1],Q[2])),sc=Math.min(1,(maxOut||1400)/Math.max(ow,oh));
+    ow=Math.max(20,Math.round(ow*sc));oh=Math.max(20,Math.round(oh*sc));
+    var x0=Q[0][0],y0=Q[0][1],x1=Q[1][0],y1=Q[1][1],x2=Q[2][0],y2=Q[2][1],x3=Q[3][0],y3=Q[3][1];
+    var dx1=x1-x2,dx2=x3-x2,dx3=x0-x1+x2-x3,dy1=y1-y2,dy2=y3-y2,dy3=y0-y1+y2-y3,a,b,cc,dd,e,ff,g,hh;
+    if(Math.abs(dx3)<1e-6&&Math.abs(dy3)<1e-6){a=x1-x0;b=x2-x1;cc=x0;dd=y1-y0;e=y2-y1;ff=y0;g=0;hh=0;}
+    else{var det=dx1*dy2-dx2*dy1;g=(dx3*dy2-dx2*dy3)/det;hh=(dx1*dy3-dx3*dy1)/det;a=x1-x0+g*x1;b=x3-x0+hh*x3;cc=x0;dd=y1-y0+g*y1;e=y3-y0+hh*y3;ff=y0;}
+    var oc=document.createElement("canvas");oc.width=ow;oc.height=oh;var ox=oc.getContext("2d"),od=ox.createImageData(ow,oh),o=od.data;
+    for(var Y=0;Y<oh;Y++){var v=(Y+.5)/oh;for(var X=0;X<ow;X++){var u=(X+.5)/ow,den=g*u+hh*v+1,sx=(a*u+b*v+cc)/den,sy=(dd*u+e*v+ff)/den;
+      var ix=Math.floor(sx),iy=Math.floor(sy),fx=sx-ix,fy=sy-iy;if(ix<0){ix=0;fx=0;}if(iy<0){iy=0;fy=0;}if(ix>=W-1){ix=W-2;fx=1;}if(iy>=H-1){iy=H-2;fy=1;}
+      var p00=(iy*W+ix)*4,p10=p00+4,p01=p00+W*4,p11=p01+4,oi=(Y*ow+X)*4;
+      for(var ch=0;ch<3;ch++)o[oi+ch]=(src[p00+ch]*(1-fx)+src[p10+ch]*fx)*(1-fy)+(src[p01+ch]*(1-fx)+src[p11+ch]*fx)*fy;o[oi+3]=255;}}
+    if(enh){var hist=new Uint32Array(256),N=ow*oh;for(var i=0;i<N;i++){var L=(o[i*4]*.299+o[i*4+1]*.587+o[i*4+2]*.114)|0;hist[L]++;}
+      var lo=0,hi=255,acc=0;while(lo<255&&(acc+=hist[lo])<N*.01)lo++;acc=0;while(hi>0&&(acc+=hist[hi])<N*.04)hi--;
+      if(hi-lo>30){var k=255/(hi-lo);for(var j=0;j<N*4;j++){if((j&3)===3)continue;var val=(o[j]-lo)*k;o[j]=val<0?0:val>255?255:val;}}}
+    ox.putImageData(od,0,0);return oc.toDataURL("image/jpeg",.85);
+  }
+  // Scan-Fenster
+  function renderScan(m){
+    return '<h2>Zuschneiden</h2><p class="muted small" style="margin:0 0 8px">'+(m.auto?"Gutschein erkannt – Ecken bei Bedarf verschieben.":"Ziehe die vier Ecken an die Ränder.")+'</p><div class="scanbox" data-scanbox><img src="'+m.src+'" alt="" draggable="false"><svg class="scanov" viewBox="0 0 '+m.W+' '+m.H+'" preserveAspectRatio="none"><path class="scanmask" fill-rule="evenodd" d=""/><polygon class="scanpoly" points=""/></svg>'+[0,1,2,3].map(function(i){return '<span class="scanh" data-sh="'+i+'"></span>';}).join("")+'</div>'
+      +'<label class="sw" style="margin-top:10px"><input type="checkbox" data-scanenh'+(m.enh?" checked":"")+'><span class="swt"></span>Aufhellen (wie ein Scan)</label>'
+      +'<div class="mrow"><button class="btn" data-a="scanfull">Ganzes Foto</button><button class="btn primary" data-a="scanok">✓ Zuschneiden</button></div>';
+  }
+  function scanDraw(){var m=ui.modal;if(!m||m.type!=="scan")return;var box=document.querySelector("[data-scanbox]");if(!box)return;
+    var Q=m.q,pts=Q.map(function(p){return p[0].toFixed(1)+","+p[1].toFixed(1);}).join(" ");
+    box.querySelector(".scanpoly").setAttribute("points",pts);
+    box.querySelector(".scanmask").setAttribute("d","M0 0H"+m.W+"V"+m.H+"H0Z M"+Q.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" L")+"Z");
+    box.querySelectorAll("[data-sh]").forEach(function(hd){var p=Q[+hd.dataset.sh];hd.style.left=(p[0]/m.W*100)+"%";hd.style.top=(p[1]/m.H*100)+"%";});}
+  function openScan(src,ret,slot){loadImg(src,function(im){if(!im){toast("Dieses Bild kann nicht gelesen werden.");return;}var dq=detectQuad(im);open({type:"scan",src:src,W:im.naturalWidth,H:im.naturalHeight,q:dq.q,auto:dq.auto,enh:true,ret:ret,slot:slot});setTimeout(scanDraw,0);});}
+  function scanFinish(full){var m=ui.modal;loadImg(m.src,function(im){var out;
+      if(full)out=warpQuad(im,[[0,0],[im.naturalWidth,0],[im.naturalWidth,im.naturalHeight],[0,im.naturalHeight]],m.enh,1400);
+      else out=warpQuad(im,m.q,m.enh,1400);
+      var r=m.ret;if(m.slot==="card"){r.img=out;}else{r[m.slot===2?"img2":"img"]=out;}ui.modal=r;render();if(m.slot!=="card")runOcr(r,out);});}
+  (function(){var drag=null;
+    document.addEventListener("pointerdown",function(e){var hd=e.target.closest&&e.target.closest("[data-sh]");if(!hd||!ui.modal||ui.modal.type!=="scan")return;e.preventDefault();drag={i:+hd.dataset.sh,box:hd.parentElement};try{hd.setPointerCapture(e.pointerId);}catch(x){}});
+    document.addEventListener("pointermove",function(e){if(!drag)return;var m=ui.modal,r=drag.box.getBoundingClientRect();var x=Math.max(0,Math.min(r.width,e.clientX-r.left)),y=Math.max(0,Math.min(r.height,e.clientY-r.top));m.q[drag.i]=[x/r.width*m.W,y/r.height*m.H];scanDraw();});
+    document.addEventListener("pointerup",function(){drag=null;});document.addEventListener("pointercancel",function(){drag=null;});})();
+  // Texterkennung (wird erst beim Gebrauch geladen)
+  var tessP=null;
+  function tess(){if(!tessP)tessP=new Promise(function(res,rej){if(window.Tesseract)return res(window.Tesseract);var s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js";s.onload=function(){res(window.Tesseract);};s.onerror=function(){tessP=null;rej();};document.head.appendChild(s);});return tessP;}
+  var tessW=null;
+  function runOcr(m,img){
+    if(m.expUser)return;m.ocr="läuft";if(ui.modal===m)render();
+    var done=function(d){if(m.expUser){m.ocr=null;}else if(d&&!m.exp){m.exp=d;m.expAuto=true;m.ocr="ok";}else if(m.expAuto){m.ocr="ok";}else if(!m.exp){m.ocr="nichts";}else m.ocr=null;if(ui.modal===m)render();};
+    var to=setTimeout(function(){done(null);},45000);
+    tess().then(function(T){if(!tessW)tessW=T.createWorker("deu",1,{langPath:"https://cdn.jsdelivr.net/npm/@tesseract.js-data/deu@1.0.0/4.0.0_best_int"});return tessW;})
+      .then(function(w){return w.recognize(img);}).then(function(r){clearTimeout(to);done(findExpiry(r&&r.data&&r.data.text));},function(){clearTimeout(to);done(null);});
   }
   var JUICE_SAMPLES=[
     {name:"Grüner Smoothie",ingredients:["Spinat","Banane","Apfel","Ingwer","Zitrone"],tags:["Smoothie"]},
@@ -1912,6 +2051,7 @@ window.startApp=function(backend){
       h+='<h2>Vorlage anwenden</h2><div class="muted">Welches Menü soll in KW '+isoWeek(monday(ui.offset))[1]+'?</div><div class="picklist">'+tplsSorted().map(function(t){return '<button class="pick" data-apply="'+t.id+'">'+esc(t.name)+'</button>';}).join("")+'</div><div class="row"><button class="btn" data-a="close">Abbrechen</button></div>';
     } else if(m.type==="pw"){
       h+='<h2>Passwort festlegen</h2><p class="muted">Damit kannst du dich auf jedem Gerät mit E-Mail und Passwort anmelden – ohne Code per Mail.</p><form data-form="pw"><input type="email" name="u" autocomplete="username" value="'+esc(backend.email)+'" style="display:none"><div class="field"><label>Neues Passwort (mind. 8 Zeichen)</label><input type="password" name="p1" minlength="8" required autocomplete="new-password" autofocus></div><div class="field"><label>Nochmals eingeben</label><input type="password" name="p2" minlength="8" required autocomplete="new-password"></div>'+(m.err?'<p class="note">'+esc(m.err)+'</p>':'')+'<div class="row"><button type="button" class="btn" data-a="close">Abbrechen</button><button class="btn primary">Speichern</button></div></form>';
+    } else if(m.type==="scan"){h+=renderScan(m);
     } else if(m.type==="wallet"){h+=renderWallet();
     } else if(m.type==="cardform"){h+=renderCardForm(m);
     } else if(m.type==="cardshow"){var wc=D.wallet[m.id];if(!wc){ui.modal=null;return "";}h+=renderCardShow(wc);
@@ -1947,9 +2087,11 @@ window.startApp=function(backend){
   var actions={
     logout:function(){backend.logout();},
     wallet:function(){open({type:"wallet"});},
-    cfphoto:function(){var m=ui.modal;cfKeep();pickPhoto(function(src){if(ui.modal===m){m.img=src;render();}},1100);},
+    cfphoto:function(){var m=ui.modal;cfKeep();pickPhoto(function(src){openScan(src,m,"card");},1800);},
     cfphdel:function(){cfKeep();ui.modal.img=null;render();},
-    vphoto:function(){pickPhoto(function(src){open({type:"voucherform",img:src,store:"",title:"",exp:""});},1400);},
+    vphoto:function(){pickPhoto(function(src){openScan(src,{type:"voucherform",img:null,img2:null,store:"",title:"",exp:""},1);},1800);},
+    scanok:function(){scanFinish(false);},
+    scanfull:function(){scanFinish(true);},
     inspo:function(){if(ui.tab==="home")ui.offset=0;open({type:"inspo"});},
     inspore:function(){var wk=weekKey(ui.offset),st=inspoState(wk);weekPatch(wk,{inspo:{seed:(st.seed||0)+1,swap:{"0":0,"1":0,"2":0,"3":0,"4":0,"5":0,"6":0}}});render();},
     inspoall:function(){var P=inspoPlan(ui.offset),w=week(P.wk),n=0;P.days.forEach(function(x,d){if(!label(slotOf(w.days,d,P.meal))){adoptIdea(ui.offset,d,P.meal,x);n++;}});toast(n+" Gerichte eingeplant ✓");render();},
@@ -2071,8 +2213,10 @@ window.startApp=function(backend){
     if((el=t.closest("[data-wedit]"))){var ce=D.wallet[el.dataset.wedit];open({type:"cardform",id:ce.id,ctype:ce.type,name:ce.name||"",number:ce.number||"",img:wImg(ce)});return;}
     if((el=t.closest("[data-wdel]"))){var cd=D.wallet[el.dataset.wdel];open({type:"confirm",title:"Karte löschen?",text:"Die Karte wird für euch beide entfernt.",ok:"Löschen",run:function(){write("wallet/"+cd.id,function(r){return r.delete();});ui.after={type:"wallet"};}});return;}
     if((el=t.closest("[data-vshow]"))){open({type:"vouchershow",id:el.dataset.vshow});return;}
+    if((el=t.closest("[data-vimg]"))){vfKeep();var fm=ui.modal,sl=+el.dataset.vimg;pickPhoto(function(src){openScan(src,fm,sl);},1800);return;}
+    if((el=t.closest("[data-vimgdel]"))){vfKeep();ui.modal[+el.dataset.vimgdel===2?"img2":"img"]=null;render();return;}
     if((el=t.closest("[data-vst]"))){vfKeep();ui.modal.store=ui.modal.store===el.dataset.vst?"":el.dataset.vst;render();return;}
-    if((el=t.closest("[data-vedit]"))){var ve=D.wallet[el.dataset.vedit];open({type:"voucherform",id:ve.id,img:wImg(ve),title:ve.title||"",store:ve.store||"",exp:ve.exp||""});return;}
+    if((el=t.closest("[data-vedit]"))){var ve=D.wallet[el.dataset.vedit];open({type:"voucherform",id:ve.id,img:wImg(ve),img2:ve.img2||null,title:ve.title||"",store:ve.store||"",exp:ve.exp||"",expUser:!!ve.exp});return;}
     if((el=t.closest("[data-vused]"))){var vu=D.wallet[el.dataset.vused];write("wallet/"+vu.id,function(r){return r.delete();});toast("Gutschein eingelöst ✓");open({type:"wallet"});return;}
     if((el=t.closest("[data-vdel]"))){var vd=D.wallet[el.dataset.vdel];open({type:"confirm",title:"Gutschein löschen?",text:"Der Gutschein wird für euch beide entfernt.",ok:"Löschen",run:function(){write("wallet/"+vd.id,function(r){return r.delete();});ui.after={type:"wallet"};}});return;}
     if((el=t.closest("[data-iwk]"))){ui.offset+=+el.dataset.iwk;render();return;}
@@ -2123,13 +2267,14 @@ window.startApp=function(backend){
     ui.modal=m.type==="pick"?{type:"day",day:m.day}:null;render();
   }
   document.addEventListener("change",function(e){
+    if(e.target.hasAttribute&&e.target.hasAttribute("data-scanenh")){ui.modal.enh=e.target.checked;return;}
     if(e.target.hasAttribute&&e.target.hasAttribute("data-ibaby")){try{localStorage.setItem("wm-baby",e.target.checked?"1":"0");}catch(x){}render();return;}
     if(e.target.hasAttribute&&e.target.hasAttribute("data-suggestmode")){ui.mode=e.target.checked?"suggest":"set";render();return;}
     if(e.target.dataset&&e.target.dataset.ichk!==undefined&&ui.modal&&ui.modal.items){ui.modal.items[+e.target.dataset.ichk].on=e.target.checked;return;}
     var k=e.target.dataset&&e.target.dataset.chk;if(k===undefined)return;
     var patch={checked:{}};patch.checked[k]=e.target.checked?true:null;weekPatch(weekKey(ui.offset),patch);
   });
-  document.addEventListener("input",function(e){if(e.target.name==="num"&&e.target.closest('form[data-form="card"]')){var bw=document.querySelector(".cardform .bcwrap"),v=e.target.value.replace(/\s+/g,"");if(!bw&&v){bw=document.createElement("div");bw.className="bcwrap";e.target.closest("label").after(bw);}if(bw)bw.innerHTML=v?barcode(v):"";return;}if(e.target.hasAttribute&&e.target.hasAttribute("data-rq")){ui.rq=e.target.value;render();var ri=document.querySelector("[data-rq]");if(ri){ri.focus();try{ri.setSelectionRange(ri.value.length,ri.value.length);}catch(x){}}return;}if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
+  document.addEventListener("input",function(e){if(e.target.name==="ex"&&e.target.closest('form[data-form="voucher"]')&&ui.modal){ui.modal.exp=e.target.value;ui.modal.expUser=true;ui.modal.expAuto=false;return;}if(e.target.name==="ti"&&e.target.closest('form[data-form="voucher"]')&&ui.modal){ui.modal.title=e.target.value;return;}if(e.target.name==="num"&&e.target.closest('form[data-form="card"]')){var bw=document.querySelector(".cardform .bcwrap"),v=e.target.value.replace(/\s+/g,"");if(!bw&&v){bw=document.createElement("div");bw.className="bcwrap";e.target.closest("label").after(bw);}if(bw)bw.innerHTML=v?barcode(v):"";return;}if(e.target.hasAttribute&&e.target.hasAttribute("data-rq")){ui.rq=e.target.value;render();var ri=document.querySelector("[data-rq]");if(ri){ri.focus();try{ri.setSelectionRange(ri.value.length,ri.value.length);}catch(x){}}return;}if(ui.modal&&ui.modal.type==="import"){if(e.target.dataset.iname2!==undefined){ui.modal.items[+e.target.dataset.iname2].name=e.target.value;return;}if(e.target.hasAttribute("data-iname")){ui.modal.name=e.target.value;return;}if(e.target.name==="u"){ui.modal.u=e.target.value;return;}}if(e.target.name==="x"&&e.target.closest(".quickadd")){ui.q=e.target.value;render();return;}if(e.target.hasAttribute("data-filter")&&ui.modal){ui.modal.q=e.target.value;render();}});
   document.addEventListener("keydown",function(e){if(e.key==="Escape"&&ui.modal){ui.modal=null;render();}});
   document.addEventListener("submit",function(e){
     e.preventDefault();var f=e.target,kind=f.dataset.form;
@@ -2163,7 +2308,7 @@ window.startApp=function(backend){
     } else if(kind==="card"){var cm=ui.modal,num=(f.elements.num.value||"").replace(/\s+/g,""),nm=f.elements.nm?f.elements.nm.value.trim():"";if(!num&&!cm.img){toast("Bitte Nummer eingeben oder ein Foto machen.");return;}
       var cid=cm.id||db.collection("wallet").doc().id,cdata={kind:"card",type:cm.ctype||"cumulus",name:nm||null,number:num||null,img:cm.img||null,by:me,at:Date.now()};
       D.wallet[cid]=Object.assign({id:cid},cdata);write("wallet/"+cid,function(r){return r.set(cdata);});toast("Karte gespeichert ✓");open({type:"cardshow",id:cid});
-    } else if(kind==="voucher"){var vm=ui.modal,vid=vm.id||db.collection("wallet").doc().id,vdata={kind:"voucher",title:f.elements.ti.value.trim()||null,store:vm.store||null,exp:f.elements.ex.value||null,img:vm.img||null,by:me,at:Date.now()};
+    } else if(kind==="voucher"){var vm=ui.modal,vid=vm.id||db.collection("wallet").doc().id,vdata={kind:"voucher",title:f.elements.ti.value.trim()||null,store:vm.store||null,exp:f.elements.ex.value||null,img:vm.img||null,img2:vm.img2||null,by:me,at:Date.now()};
       D.wallet[vid]=Object.assign({id:vid},vdata);write("wallet/"+vid,function(r){return r.set(vdata);});toast("Gutschein gespeichert ✓");open({type:"wallet"});
     } else if(kind==="extra"){var x=f.elements.x.value.trim();if(!x)return;f.elements.x.value="";ui.q="";var xl=x.toLowerCase(),sug=CATITEMS.filter(function(it){return it.name.toLowerCase()===xl||trn(it.name)===xl;});if(!sug.length)sug=CATITEMS.filter(function(it){return catPre(it,xl);});addItem(sug.length===1?sug[0].name:x);render();}
   });

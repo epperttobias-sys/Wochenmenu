@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-0033">
+<meta name="app-version" content="20261130-0950">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -199,8 +199,9 @@ h1{font-size:24px;font-weight:700;letter-spacing:-.4px;margin:0;line-height:1.1}
   .shop-list{columns:1}
   .tpls,.sugs,.recipes{grid-template-columns:1fr}
   .overlay{align-items:flex-end;padding:0}
-  .modal{border-radius:22px 22px 0 0;max-height:88vh;padding:10px 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .22s ease}
-  .modal::before{content:"";display:block;width:38px;height:5px;border-radius:3px;background:#d7dbe0;margin:0 auto 12px}
+  .modal{border-radius:22px 22px 0 0;max-height:60vh;transition:max-height .25s ease;padding:0 18px calc(18px + env(safe-area-inset-bottom));animation:sheet .22s ease;overscroll-behavior:contain;will-change:transform}
+  .modal.tall{max-height:90vh}
+  .modal::before{content:"";display:block;width:56px;height:6px;border-radius:3px;background:#c9ced6;margin:14px auto 14px}
   .toast{bottom:calc(var(--nav-h) + 16px + env(safe-area-inset-bottom))}
 }
 @keyframes sheet{from{transform:translateY(40px);opacity:.4}}
@@ -1785,7 +1786,35 @@ window.startApp=function(backend){
       try{navigator.clipboard.writeText(txt).then(function(){toast("Kopiert!");},function(){toast("Kopieren nicht möglich.");});}catch(e){toast("Kopieren nicht möglich.");}
     }
   };
+  // ---------- Fenster nach unten ziehen zum Schliessen ----------
+  (function(){
+    var sd=null;
+    function scrolledChild(t,stop){for(var n=t;n&&n!==stop;n=n.parentElement){if(n.scrollHeight>n.clientHeight+2&&n.scrollTop>0&&/(auto|scroll)/.test(getComputedStyle(n).overflowY))return true;}return false;}
+    document.addEventListener("touchstart",function(e){
+      var md=e.target.closest&&e.target.closest(".modal");if(!md||e.touches.length!==1){sd=null;return;}
+      if(e.target.closest("input,textarea,select,[contenteditable]")){sd=null;return;}
+      var onGrip=e.touches[0].clientY-md.getBoundingClientRect().top<100;
+      if(!onGrip&&(md.scrollTop>0||scrolledChild(e.target,md))){sd=null;return;}
+      sd={md:md,y:e.touches[0].clientY,x:e.touches[0].clientX,t:Date.now(),on:false,dy:0,grip:onGrip};
+    },{passive:true});
+    document.addEventListener("touchmove",function(e){
+      if(!sd)return;var dy=e.touches[0].clientY-sd.y,dx=e.touches[0].clientX-sd.x;
+      if(!sd.on){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){sd=null;return;}if(dy<-30&&sd.grip&&!sd.md.classList.contains("tall")){sd.md.classList.add("tall");sd=null;return;}if(dy<-6&&!sd.grip){sd=null;return;}if(dy<0)return;if(dy>8){sd.on=true;sd.md.style.transition="none";}else return;}
+      sd.dy=Math.max(0,dy);sd.md.style.transform="translateY("+sd.dy+"px)";
+      var ov=sd.md.parentElement;if(ov)ov.style.background="rgba(15,18,24,"+Math.max(0,.38-sd.dy/900)+")";
+      if(e.cancelable)e.preventDefault();
+    },{passive:false});
+    document.addEventListener("touchend",function(){
+      if(!sd)return;var s=sd;sd=null;if(!s.on)return;
+      var v=s.dy/Math.max(1,Date.now()-s.t);
+      if(s.md.classList.contains("tall")&&s.grip&&s.dy>40&&s.dy<220){s.md.classList.remove("tall");s.md.style.transition="transform .2s ease";s.md.style.transform="";var o2=s.md.parentElement;if(o2)o2.style.background="";return;}
+      if(s.dy>110||(s.dy>40&&v>.5)){s.md.style.transition="transform .18s ease";s.md.style.transform="translateY(100%)";setTimeout(function(){if(ui.modal){ui.modal=null;render();}},170);}
+      else{s.md.style.transition="transform .2s ease";s.md.style.transform="";var ov=s.md.parentElement;if(ov)ov.style.background="";}
+    });
+    document.addEventListener("touchcancel",function(){if(sd&&sd.on){sd.md.style.transform="";}sd=null;});
+  })();
   document.addEventListener("click",function(e){
+    if(e.target.classList&&e.target.classList.contains("overlay")&&ui.modal){ui.modal=null;render();return;}
     var t=e.target,el;
     if(t.classList&&t.classList.contains("overlay")){ui.modal=null;render();return;}
     if(t.closest("select"))return;

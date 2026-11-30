@@ -2,7 +2,7 @@
 <html lang="de-CH">
 <head>
 <meta charset="utf-8">
-<meta name="app-version" content="20261130-1005">
+<meta name="app-version" content="20261130-1014">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Wochenmenü</title>
 <meta name="theme-color" content="#f6f7f9">
@@ -733,6 +733,15 @@ html.dark .icur{color:#fbbf24}
 .isub{font-style:normal;font-size:.5em;display:inline-block;vertical-align:-0.15em;margin-left:-.45em;filter:drop-shadow(0 0 1.5px #fff) drop-shadow(0 0 1px #fff)}
 .tile .te .isub{font-size:.48em;margin-left:-.5em}
 html.dark .isub{filter:drop-shadow(0 0 1.5px #1c1f24) drop-shadow(0 0 1px #1c1f24)}
+/* Kacheln im Fenster: hell, auf der Liste hellgrün */
+.modal .tile.cat,.modal .tile.cat.recent{background:#f5f7f9;box-shadow:inset 0 0 0 1px #e7eaee}
+.modal .tile.cat:hover{background:#eef1f4}
+.modal .tile.cat .te{filter:drop-shadow(0 1px 1px rgba(0,0,0,.08))}
+.tile.cat.onlist,.modal .tile.cat.onlist{background:#e3f5ea;color:#166b45;box-shadow:inset 0 0 0 2px #7ccfa0}
+.modal .tile.cat.own{background:#fafbfc}
+html.dark .modal .tile.cat,html.dark .modal .tile.cat.recent{background:#262a31;box-shadow:inset 0 0 0 1px #323741}
+html.dark .modal .tile.cat:hover{background:#2c3139}
+html.dark .tile.cat.onlist,html.dark .modal .tile.cat.onlist{background:#173527;color:#8fe0b4;box-shadow:inset 0 0 0 2px #2f7a52}
 </style>
 <script>
 // ---------- Darstellung: Hell / Dunkel / Automatisch ----------
